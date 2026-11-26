@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/roboto-mono';
+
+@theme {
+  --font-sans: 'Roboto Mono Variable', ui-monospace, monospace;
+  --font-mono: 'Roboto Mono Variable', ui-monospace, monospace;
+
+  --color-primary: #d28a4c;
+  --color-primary-light: #dd9a5f;
+  --color-primary-dark: #c47b3e;
+  --color-amber: #e3a44e;
+  --color-foreground: #f5f1eb;
+  --color-background-elevated: #fbfbfb;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-secondary: #b39463;
+  --color-surface-card: #241612;
+  --color-surface-raised: #2f1d15;
+  --color-ink: #140d0a;
+  --color-surface-dark: #38220f;
+  --color-border: #3f2319;
+  --color-border-soft: #55321f;
+  --color-gray-light: #ededed;
+  --color-success: #00a66c;
+  --color-error: #ed1b2e;
+  --color-accent: #ea6b4f;
+  --color-text-secondary: #cfb28c;
+  --color-text-accent: #e89b55;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-primary/50;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink text-foreground font-sans antialiased;
+  }
+}
