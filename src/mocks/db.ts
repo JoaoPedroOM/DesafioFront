@@ -3,7 +3,7 @@ import { nftFixtures } from './fixtures/nfts'
 import { userFixtures, type MockUser } from './fixtures/users'
 
 const storageKey = 'kurio:mock-db'
-const schemaVersion = 3
+const schemaVersion = 4
 
 type Data = {
   nfts: Nft[]

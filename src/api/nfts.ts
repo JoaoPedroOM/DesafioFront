@@ -1,6 +1,6 @@
 import { keepPreviousData, queryOptions } from '@tanstack/react-query'
-import { api } from '@/lib/api'
-import type { Highlights, NftListParams, NftListResponse } from '@/types/api'
+import { api, isNotFound } from '@/lib/api'
+import type { Highlights, Nft, NftListParams, NftListResponse } from '@/types/api'
 
 function toQuery(params: NftListParams) {
   return {
@@ -19,6 +19,8 @@ function toQuery(params: NftListParams) {
 export const nftKeys = {
   all: ['nfts'] as const,
   list: (params: NftListParams) => [...nftKeys.all, 'list', params] as const,
+  detail: (id: string) => [...nftKeys.all, 'detail', id] as const,
+  related: (id: string) => [...nftKeys.all, 'related', id] as const,
   highlights: () => [...nftKeys.all, 'highlights'] as const,
 }
 
@@ -40,5 +42,30 @@ export function highlightsQuery() {
       const { data } = await api.get<Highlights>('/highlights', { signal })
       return data
     },
+  })
+}
+
+const retryUnlessNotFound = (failureCount: number, error: unknown) =>
+  !isNotFound(error) && failureCount < 1
+
+export function nftDetailQuery(id: string) {
+  return queryOptions({
+    queryKey: nftKeys.detail(id),
+    queryFn: async ({ signal }) => {
+      const { data } = await api.get<Nft>(`/nfts/${id}`, { signal })
+      return data
+    },
+    retry: retryUnlessNotFound,
+  })
+}
+
+export function relatedNftsQuery(id: string) {
+  return queryOptions({
+    queryKey: nftKeys.related(id),
+    queryFn: async ({ signal }) => {
+      const { data } = await api.get<Nft[]>(`/nfts/${id}/related`, { signal })
+      return data
+    },
+    retry: retryUnlessNotFound,
   })
 }

@@ -52,6 +52,24 @@
 @theme {
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
 
+  --animate-sparkle: sparkle 1.6s ease-out infinite;
+
+  @keyframes sparkle {
+    0% {
+      transform: translate(0, 0) scale(0);
+      opacity: 0;
+    }
+    30% {
+      transform: translate(calc(var(--sparkle-x) * 0.3), calc(var(--sparkle-y) * 0.3)) scale(1)
+        rotate(45deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--sparkle-x), var(--sparkle-y)) scale(0.5) rotate(90deg);
+      opacity: 0;
+    }
+  }
+
   @keyframes shimmer {
     from {
       background-position: 100% 0;

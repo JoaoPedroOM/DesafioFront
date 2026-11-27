@@ -83,6 +83,7 @@ function sortNfts(nfts: Nft[], sort: NftSort) {
   return [...nfts].sort((a, b) => b.listedAt.localeCompare(a.listedAt))
 }
 
+const relatedLimit = 10
 const carouselIds = ['nft-001', 'nft-003', 'nft-007']
 const featuredId = 'nft-002'
 
@@ -147,6 +148,18 @@ export const nftHandlers = [
       facets: facetsFor(catalog),
     }
     return HttpResponse.json(body)
+  }),
+
+  http.get('/api/nfts/:nftId/related', ({ params }) => {
+    const nft = db.nfts.find((item) => item.id === params.nftId)
+    if (!nft) {
+      const body: ApiError = { code: 'NOT_FOUND', message: 'NFT não encontrado.' }
+      return HttpResponse.json(body, { status: 404 })
+    }
+    const related = db.nfts
+      .filter((item) => item.collection === nft.collection && item.id !== nft.id)
+      .slice(0, relatedLimit)
+    return HttpResponse.json(related)
   }),
 
   http.get('/api/nfts/:nftId', ({ params }) => {

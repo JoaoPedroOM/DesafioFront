@@ -63,6 +63,9 @@ export type Nft = {
   reviewCount: number
   sales: number
   description: string
+  story: string
+  contractAddress: string
+  royalty: number
   attributes: string[]
   editions: Edition[]
   listedAt: string

@@ -5,3 +5,7 @@ export const api = axios.create({
   timeout: 10_000,
   withCredentials: true,
 })
+
+export function isNotFound(error: unknown) {
+  return axios.isAxiosError(error) && error.response?.status === 404
+}

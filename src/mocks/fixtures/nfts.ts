@@ -4,6 +4,7 @@ import {
   networks,
   type Edition,
   type EditionKind,
+  type Network,
   type Nft,
 } from '@/types/api'
 
@@ -105,9 +106,20 @@ function dayOffset(index: number) {
   return date.toISOString()
 }
 
+const networkNames: Record<Network, string> = {
+  ethereum: 'Ethereum',
+  polygon: 'Polygon',
+  solana: 'Solana',
+}
+
+const ratings = [4.8, 4.5, 4.9, 4.2, 4.7, 3.9]
+const contracts = ['0x7A42...19E8', '0x3F91...C27A', '0xB5D0...4E13', '0x92CE...7B05']
+
 export const nftFixtures: Nft[] = [...figmaSeeds, ...generatedSeeds].map((seed, index) => {
   const art: Art = arts[seed.art]
   const number = seed.name.split('#')[1]
+  const network = networks[(index + Math.floor(index / categories.length)) % networks.length]
+  const royalty = 5
   return {
     id: `nft-${String(index + 1).padStart(3, '0')}`,
     tokenId: `#${number.padStart(4, '0')}`,
@@ -115,15 +127,23 @@ export const nftFixtures: Nft[] = [...figmaSeeds, ...generatedSeeds].map((seed, 
     collection: art.collection,
     creator: 'Nova Sato',
     category: categories[index % categories.length],
-    network: networks[(index + Math.floor(index / categories.length)) % networks.length],
+    network,
     image: art.image,
-    gallery: Object.values(arts).map((item) => item.image),
+    gallery: [
+      art.image,
+      ...Object.values(arts)
+        .filter((item) => item.image !== art.image)
+        .map((item) => item.image),
+    ],
     price: seed.price,
     previousPrice: seed.previousPrice ?? null,
-    rating: 5 - (index % 3),
+    rating: ratings[index % ratings.length],
     reviewCount: 19 + ((index * 7) % 40),
     sales: (index * 53) % 120,
-    description: `Um colecionável digital finalizado à mão da coleção ${art.collection}, com arte desbloqueável e acesso para colecionadores.`,
+    description: `Um colecionável digital finalizado à mão da coleção ${art.collection}, verificado na ${networkNames[network]}, com arte desbloqueável e acesso para colecionadores.`,
+    story: `${seed.name} é uma obra digital finalizada à mão da coleção ${art.collection}. Cada atributo fica armazenado nos metadados do token e verificado na ${networkNames[network]}. A obra explora identidade, movimento e luz em um mundo digital sem fronteiras. A propriedade inclui a arte em alta resolução, lançamentos exclusivos para colecionadores e um registro permanente de procedência registrada na rede. Nova Sato recebe ${royalty}% de direitos autorais nas vendas secundárias, apoiando novos trabalhos e lançamentos da comunidade.`,
+    contractAddress: contracts[index % contracts.length],
+    royalty,
     attributes: art.attributes,
     editions: editionsFor(index),
     listedAt: dayOffset(index),

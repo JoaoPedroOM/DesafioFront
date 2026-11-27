@@ -1,10 +1,12 @@
 import type { QueryClient } from '@tanstack/react-query'
-import { createRootRouteWithContext, Link, Outlet } from '@tanstack/react-router'
+import { createRootRouteWithContext, Link, Outlet, useLocation } from '@tanstack/react-router'
 import { Container } from '@/components/layout/container'
 import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
 import { MobileTabBar } from '@/components/layout/mobile-tab-bar'
+import { hasTabBar } from '@/components/layout/tab-bar-routes'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 type RouterContext = {
   queryClient: QueryClient
@@ -16,10 +18,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 })
 
 function RootLayout() {
+  const pathname = useLocation({ select: (location) => location.pathname })
+
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex-1 pb-31.5 lg:pb-24">
+      <main className={cn('flex-1 lg:pb-24', hasTabBar(pathname) && 'pb-31.5')}>
         <Outlet />
       </main>
       <Footer />

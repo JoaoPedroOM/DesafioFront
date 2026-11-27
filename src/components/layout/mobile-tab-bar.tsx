@@ -7,14 +7,11 @@ import ScanIcon from '@/assets/icons/scan.svg?react'
 import TabBarNotch from '@/assets/icons/tab-bar-notch.svg?react'
 import UserIcon from '@/assets/icons/user.svg?react'
 import { cn } from '@/lib/utils'
-
-const routesWithTabBar = ['/', '/perfil', '/carteiras', '/pedidos']
+import { hasTabBar } from './tab-bar-routes'
 
 export function MobileTabBar() {
   const pathname = useLocation({ select: (location) => location.pathname })
-  const visible = routesWithTabBar.some((route) =>
-    route === '/' ? pathname === '/' : pathname.startsWith(route),
-  )
+  const visible = hasTabBar(pathname)
 
   if (!visible) return null
 
