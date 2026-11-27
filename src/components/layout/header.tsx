@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { Link, useLocation } from '@tanstack/react-router'
-import { LogIn, Search, ShoppingCart } from 'lucide-react'
+import { Search, ShoppingCart } from 'lucide-react'
+import LogoutIcon from '@/assets/icons/logout.svg?react'
+import { sessionQuery } from '@/api/auth'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 import { Container } from './container'
+import { UserMenu } from './user-menu'
 
 const routesWithoutDivider = ['/mercado', '/carrinho', '/pagamento', '/pedidos']
 
@@ -12,7 +17,10 @@ type HeaderProps = {
 }
 
 export function Header({ cartCount = 0 }: HeaderProps) {
-  const pathname = useLocation({ select: (location) => location.pathname })
+  const { pathname, href } = useLocation({
+    select: (location) => ({ pathname: location.pathname, href: location.href }),
+  })
+  const session = useQuery(sessionQuery())
   const showDivider = !routesWithoutDivider.some((route) => pathname.startsWith(route))
 
   return (
@@ -63,12 +71,18 @@ export function Header({ cartCount = 0 }: HeaderProps) {
                 </span>
               )}
             </Link>
-            <Button asChild className="h-8.75 w-25 gap-1 text-base">
-              <Link to="/login">
-                <LogIn className="size-5" aria-hidden />
-                Entrar
-              </Link>
-            </Button>
+            {session.data ? (
+              <UserMenu user={session.data.user} />
+            ) : session.isPending ? (
+              <Skeleton className="size-8.75 rounded-full" />
+            ) : (
+              <Button asChild className="h-8.75 w-25 gap-1 text-base">
+                <Link to="/login" search={{ redirect: href }}>
+                  <LogoutIcon className="size-5" aria-hidden />
+                  Entrar
+                </Link>
+              </Button>
+            )}
           </div>
         </div>
       </Container>

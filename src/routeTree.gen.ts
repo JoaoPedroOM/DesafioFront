@@ -16,6 +16,8 @@ import { Route as CarteirasRouteImport } from './routes/carteiras'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PagamentoRouteImport } from './routes/pagamento'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as SsoCallbackRouteImport } from './routes/sso-callback'
+import { Route as SsoConcluidoRouteImport } from './routes/sso-concluido'
 import { Route as MercadoNftIdRouteImport } from './routes/mercado.$nftId'
 import { Route as PedidosOrderIdRouteImport } from './routes/pedidos.$orderId'
 
@@ -54,6 +56,16 @@ const PerfilRoute = PerfilRouteImport.update({
   path: '/perfil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SsoCallbackRoute = SsoCallbackRouteImport.update({
+  id: '/sso-callback',
+  path: '/sso-callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SsoConcluidoRoute = SsoConcluidoRouteImport.update({
+  id: '/sso-concluido',
+  path: '/sso-concluido',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MercadoNftIdRoute = MercadoNftIdRouteImport.update({
   id: '/mercado/$nftId',
   path: '/mercado/$nftId',
@@ -73,6 +85,8 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/pagamento': typeof PagamentoRoute
   '/perfil': typeof PerfilRoute
+  '/sso-callback': typeof SsoCallbackRoute
+  '/sso-concluido': typeof SsoConcluidoRoute
   '/mercado/$nftId': typeof MercadoNftIdRoute
   '/pedidos/$orderId': typeof PedidosOrderIdRoute
 }
@@ -84,6 +98,8 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/pagamento': typeof PagamentoRoute
   '/perfil': typeof PerfilRoute
+  '/sso-callback': typeof SsoCallbackRoute
+  '/sso-concluido': typeof SsoConcluidoRoute
   '/mercado/$nftId': typeof MercadoNftIdRoute
   '/pedidos/$orderId': typeof PedidosOrderIdRoute
 }
@@ -96,6 +112,8 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/pagamento': typeof PagamentoRoute
   '/perfil': typeof PerfilRoute
+  '/sso-callback': typeof SsoCallbackRoute
+  '/sso-concluido': typeof SsoConcluidoRoute
   '/mercado/$nftId': typeof MercadoNftIdRoute
   '/pedidos/$orderId': typeof PedidosOrderIdRoute
 }
@@ -109,6 +127,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/pagamento'
     | '/perfil'
+    | '/sso-callback'
+    | '/sso-concluido'
     | '/mercado/$nftId'
     | '/pedidos/$orderId'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +140,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/pagamento'
     | '/perfil'
+    | '/sso-callback'
+    | '/sso-concluido'
     | '/mercado/$nftId'
     | '/pedidos/$orderId'
   id:
@@ -131,6 +153,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/pagamento'
     | '/perfil'
+    | '/sso-callback'
+    | '/sso-concluido'
     | '/mercado/$nftId'
     | '/pedidos/$orderId'
   fileRoutesById: FileRoutesById
@@ -143,6 +167,8 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PagamentoRoute: typeof PagamentoRoute
   PerfilRoute: typeof PerfilRoute
+  SsoCallbackRoute: typeof SsoCallbackRoute
+  SsoConcluidoRoute: typeof SsoConcluidoRoute
   MercadoNftIdRoute: typeof MercadoNftIdRoute
   PedidosOrderIdRoute: typeof PedidosOrderIdRoute
 }
@@ -198,6 +224,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PerfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sso-callback': {
+      id: '/sso-callback'
+      path: '/sso-callback'
+      fullPath: '/sso-callback'
+      preLoaderRoute: typeof SsoCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sso-concluido': {
+      id: '/sso-concluido'
+      path: '/sso-concluido'
+      fullPath: '/sso-concluido'
+      preLoaderRoute: typeof SsoConcluidoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mercado/$nftId': {
       id: '/mercado/$nftId'
       path: '/mercado/$nftId'
@@ -223,6 +263,8 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PagamentoRoute: PagamentoRoute,
   PerfilRoute: PerfilRoute,
+  SsoCallbackRoute: SsoCallbackRoute,
+  SsoConcluidoRoute: SsoConcluidoRoute,
   MercadoNftIdRoute: MercadoNftIdRoute,
   PedidosOrderIdRoute: PedidosOrderIdRoute,
 }

@@ -9,6 +9,7 @@ export const scenarios = [
   'sem-conexao',
   'erro-servidor',
   'timeout',
+  'sessao-expirada',
 ] as const
 
 export type Scenario = (typeof scenarios)[number]

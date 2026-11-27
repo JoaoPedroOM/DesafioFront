@@ -111,3 +111,26 @@ export type Highlights = {
   carousel: Nft[]
   featured: Nft
 }
+
+export type Session = {
+  user: User
+  token: string
+  expiresAt: string
+}
+
+export type LoginInput = {
+  email: string
+  password: string
+}
+
+export type RegisterInput = {
+  name: string
+  email: string
+  password: string
+}
+
+export type SocialLoginInput = {
+  name: string
+  email: string
+  avatarUrl: string | null
+}
