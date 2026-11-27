@@ -6,10 +6,18 @@ import { queryClient } from '@/lib/query-client'
 import { router } from './router'
 import './index.css'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>
-  </StrictMode>,
-)
+async function enableMocking() {
+  if (import.meta.env.VITE_API_MOCKING !== 'enabled') return
+  const { startMocks } = await import('@/mocks/browser')
+  await startMocks()
+}
+
+enableMocking().finally(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
+    </StrictMode>,
+  )
+})

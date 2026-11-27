@@ -1,0 +1,110 @@
+export type ApiErrorCode =
+  | 'VALIDATION_ERROR'
+  | 'UNAUTHORIZED'
+  | 'FORBIDDEN'
+  | 'NOT_FOUND'
+  | 'CONFLICT'
+  | 'SERVICE_UNAVAILABLE'
+
+export type ApiError = {
+  code: ApiErrorCode
+  message: string
+  fields?: Record<string, string>
+}
+
+export type Paginated<T> = {
+  items: T[]
+  page: number
+  pageSize: number
+  total: number
+  totalPages: number
+}
+
+export const categories = [
+  'arte-digital',
+  'fotografia',
+  'musica',
+  'arte-3d',
+  'colecionaveis',
+  'generativa',
+  'jogos',
+  'assinaturas',
+  'utilidade',
+] as const
+
+export type Category = (typeof categories)[number]
+
+export const networks = ['ethereum', 'polygon', 'solana'] as const
+
+export type Network = (typeof networks)[number]
+
+export const editionKinds = ['1/1', '1/10', '1/50', 'aberta'] as const
+
+export type EditionKind = (typeof editionKinds)[number]
+
+export type Edition = {
+  kind: EditionKind
+  available: number
+}
+
+export type Nft = {
+  id: string
+  tokenId: string
+  name: string
+  collection: string
+  creator: string
+  category: Category
+  network: Network
+  image: string
+  gallery: string[]
+  price: string
+  previousPrice: string | null
+  rating: number
+  reviewCount: number
+  sales: number
+  description: string
+  attributes: string[]
+  editions: Edition[]
+  listedAt: string
+  version: number
+}
+
+export const nftTabs = ['todos', 'novos', 'em-alta'] as const
+
+export type NftTab = (typeof nftTabs)[number]
+
+export const nftSorts = ['recentes', 'menor-preco', 'maior-preco'] as const
+
+export type NftSort = (typeof nftSorts)[number]
+
+export type NftListParams = {
+  q?: string
+  categories?: Category[]
+  networks?: Network[]
+  minPrice?: string
+  maxPrice?: string
+  tab?: NftTab
+  sort?: NftSort
+  page?: number
+  pageSize?: number
+}
+
+export type NftFacets = {
+  categories: Record<Category, number>
+  networks: Record<Network, number>
+  priceRange: { min: string; max: string }
+}
+
+export type NftListResponse = Paginated<Nft> & { facets: NftFacets }
+
+export type User = {
+  id: string
+  name: string
+  email: string
+  avatarUrl: string | null
+}
+
+export type Highlights = {
+  carousel: Nft[]
+  featured: Nft
+}

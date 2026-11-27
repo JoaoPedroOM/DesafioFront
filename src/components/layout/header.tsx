@@ -24,10 +24,7 @@ export function Header({ cartCount = 0 }: HeaderProps) {
             showDivider && 'border-b border-primary/30',
           )}
         >
-          <Link
-            to="/"
-            className="flex h-8.5 w-40 items-center text-sm font-bold tracking-widest"
-          >
+          <Link to="/" className="flex h-8.5 w-40 items-center text-sm font-bold tracking-widest">
             KURIO
           </Link>
 

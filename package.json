@@ -19,6 +19,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.81.0",
+    "msw": "2.11.3",
     "radix-ui": "^1.8.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
@@ -45,5 +46,10 @@
     "vite": "^7.1.7",
     "vite-plugin-svgr": "4.5.0"
   },
-  "packageManager": "pnpm@10.18.0"
+  "packageManager": "pnpm@10.18.0",
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  }
 }

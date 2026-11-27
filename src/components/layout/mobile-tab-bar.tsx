@@ -19,10 +19,7 @@ export function MobileTabBar() {
   if (!visible) return null
 
   return (
-    <nav
-      aria-label="Navegação inferior"
-      className="fixed inset-x-0 bottom-0 z-40 h-31.5 lg:hidden"
-    >
+    <nav aria-label="Navegação inferior" className="fixed inset-x-0 bottom-0 z-40 h-31.5 lg:hidden">
       <div
         aria-hidden
         className="absolute inset-x-0 bottom-0 flex h-23.75 drop-shadow-[0_-10px_30px_#0a060473]"
