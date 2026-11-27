@@ -39,6 +39,6 @@
   }
 
   body {
-    @apply bg-ink text-foreground font-sans antialiased;
+    @apply bg-ink font-sans text-foreground antialiased;
   }
 }

@@ -1,0 +1,99 @@
+import type { ReactNode } from 'react'
+import { Link, useLocation } from '@tanstack/react-router'
+import { LogIn, Search, ShoppingCart } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { Container } from './container'
+
+const routesWithoutDivider = ['/mercado', '/carrinho', '/pagamento', '/pedidos']
+
+type HeaderProps = {
+  cartCount?: number
+}
+
+export function Header({ cartCount = 0 }: HeaderProps) {
+  const pathname = useLocation({ select: (location) => location.pathname })
+  const showDivider = !routesWithoutDivider.some((route) => pathname.startsWith(route))
+
+  return (
+    <header className="hidden pt-6 lg:block">
+      <Container>
+        <div
+          className={cn(
+            'flex h-11.25 items-start justify-between',
+            showDivider && 'border-b border-primary/30',
+          )}
+        >
+          <Link
+            to="/"
+            className="flex h-8.5 w-40 items-center text-sm font-bold tracking-widest"
+          >
+            KURIO
+          </Link>
+
+          <nav aria-label="Principal" className="flex h-full gap-10">
+            <NavItem active={pathname === '/'}>
+              <Link to="/" activeOptions={{ exact: true, includeHash: true }}>
+                Início
+              </Link>
+            </NavItem>
+            <NavItem active={pathname.startsWith('/mercado')}>
+              <Link to="/" hash="catalogo" activeOptions={{ includeHash: true }}>
+                Mercado
+              </Link>
+            </NavItem>
+            <NavItem>
+              <span aria-disabled="true">Criadores</span>
+            </NavItem>
+            <NavItem>
+              <span aria-disabled="true">Aprenda</span>
+            </NavItem>
+          </nav>
+
+          <div className="flex items-center gap-7">
+            <Link to="/" hash="catalogo" aria-label="Buscar no catálogo">
+              <Search className="size-5" aria-hidden />
+            </Link>
+            <Link
+              to="/carrinho"
+              aria-label={cartCount > 0 ? `Carrinho, ${cartCount} itens` : 'Carrinho'}
+              className="relative flex h-6 w-7.75 items-center"
+            >
+              <ShoppingCart className="size-6" aria-hidden />
+              {cartCount > 0 && (
+                <span className="absolute -top-0.5 -right-1.5 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-ink outline-2 outline-ink">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+            <Button asChild className="h-8.75 w-25 gap-1 text-base">
+              <Link to="/login">
+                <LogIn className="size-5" aria-hidden />
+                Entrar
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </header>
+  )
+}
+
+type NavItemProps = {
+  active?: boolean
+  children: ReactNode
+}
+
+function NavItem({ active = false, children }: NavItemProps) {
+  return (
+    <div
+      className={cn(
+        'relative text-base leading-none',
+        active ? 'font-bold text-text-accent' : 'text-foreground',
+        active && 'after:absolute after:inset-x-0 after:-bottom-px after:h-0.75 after:bg-primary',
+      )}
+    >
+      {children}
+    </div>
+  )
+}
