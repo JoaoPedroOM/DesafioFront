@@ -14,3 +14,29 @@ export function getCartId() {
     return memoryId
   }
 }
+
+const mergeKey = 'kurio:cart-merge-pending'
+
+export function markCartMergePending() {
+  try {
+    localStorage.setItem(mergeKey, '1')
+  } catch {
+    return
+  }
+}
+
+export function isCartMergePending() {
+  try {
+    return localStorage.getItem(mergeKey) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function clearCartMergePending() {
+  try {
+    localStorage.removeItem(mergeKey)
+  } catch {
+    return
+  }
+}

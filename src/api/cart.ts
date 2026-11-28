@@ -1,6 +1,7 @@
 import { queryOptions } from '@tanstack/react-query'
 import { api } from '@/lib/api'
-import { getCartId } from '@/lib/cart-id'
+import { clearCartMergePending, getCartId, isCartMergePending } from '@/lib/cart-id'
+import { getToken } from '@/lib/session-token'
 import type {
   AddCartItemInput,
   Cart,
@@ -15,6 +16,11 @@ export function cartQuery() {
   return queryOptions({
     queryKey: cartKey,
     queryFn: async ({ signal }) => {
+      if (getToken() && isCartMergePending()) {
+        const merged = await mergeGuestCart()
+        clearCartMergePending()
+        return merged
+      }
       const { data } = await api.get<Cart>('/cart', { signal })
       return data
     },

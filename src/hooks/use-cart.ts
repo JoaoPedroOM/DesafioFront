@@ -6,6 +6,7 @@ export function useCartMutation<TInput>(mutationFn: (input: TInput) => Promise<C
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn,
+    scope: { id: 'cart' },
     onSuccess: (cart) => queryClient.setQueryData(cartKey, cart),
   })
 }

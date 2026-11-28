@@ -1,7 +1,7 @@
 import { queryOptions } from '@tanstack/react-query'
 import axios from 'axios'
 import { api } from '@/lib/api'
-import { mergeGuestCart } from './cart'
+import { markCartMergePending } from '@/lib/cart-id'
 import { clearToken, getToken, setToken } from '@/lib/session-token'
 import type { LoginInput, RegisterInput, Session, SocialLoginInput } from '@/types/api'
 
@@ -27,7 +27,7 @@ export function sessionQuery() {
 async function startSession(request: Promise<{ data: Session }>) {
   const { data } = await request
   setToken(data.token)
-  await mergeGuestCart().catch(() => null)
+  markCartMergePending()
   return data
 }
 
