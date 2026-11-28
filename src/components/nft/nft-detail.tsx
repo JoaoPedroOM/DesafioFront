@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import CartIcon from '@/assets/icons/cart.svg?react'
-import HeartOutlineIcon from '@/assets/icons/heart-outline.svg?react'
 import { formatEth } from '@/lib/format'
 import type { EditionKind, Nft } from '@/types/api'
 import { EditionPicker } from './edition-picker'
+import { FavoriteButton } from './favorite-button'
 import { Gallery, MobileGallery } from './gallery'
 import { NftDescription } from './nft-description'
 import { QuantityStepper } from './quantity-stepper'
@@ -104,14 +104,14 @@ export function NftDetail({ nft }: { nft: Nft }) {
                     >
                       COMPRAR
                     </button>
-                    <button
-                      type="button"
-                      disabled
-                      className="flex h-10 w-32.5 items-center justify-center gap-2 rounded-md border border-primary text-sm leading-5 font-medium text-text-accent"
+                    <FavoriteButton
+                      nftId={nft.id}
+                      name={nft.name}
+                      className="flex h-10 w-32.5 items-center justify-center gap-2 rounded-md border border-primary text-sm leading-5 font-medium text-text-accent hover:bg-primary/10"
+                      iconClassName="size-5"
                     >
-                      <HeartOutlineIcon aria-hidden className="size-5 text-primary" />
                       Favoritar
-                    </button>
+                    </FavoriteButton>
                   </div>
                 </div>
                 {stock}
@@ -128,7 +128,7 @@ export function NftDetail({ nft }: { nft: Nft }) {
       </div>
 
       <div className="flex flex-col lg:hidden">
-        <MobileGallery key={nft.id} name={nft.name} images={nft.gallery} />
+        <MobileGallery key={nft.id} nftId={nft.id} name={nft.name} images={nft.gallery} />
         <div className="-mx-6 -mt-4 flex flex-col gap-3 rounded-t-[31px] bg-surface-card px-6 pt-8 pb-6">
           <div className="flex items-center justify-between gap-3">
             <h1 className="text-xl leading-4 font-bold">{nft.name}</h1>

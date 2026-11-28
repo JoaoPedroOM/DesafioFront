@@ -11,7 +11,7 @@ import { LoginForm } from './login-form'
 import { RegisterForm } from './register-form'
 import { SocialLogin } from './social-login'
 
-type Mode = 'login' | 'register'
+export type AuthMode = 'login' | 'register'
 
 const copy = {
   login: {
@@ -26,7 +26,7 @@ const copy = {
   },
 }
 
-export function AuthPage({ mode, search }: { mode: Mode; search: AuthSearch }) {
+export function AuthPage({ mode, search }: { mode: AuthMode; search: AuthSearch }) {
   const navigate = useNavigate()
   const close = () => navigate({ href: search.redirect ?? '/', replace: true })
 
@@ -38,78 +38,112 @@ export function AuthPage({ mode, search }: { mode: Mode; search: AuthSearch }) {
           <Catalog search={{}} />
         </Container>
       </div>
-      <Dialog.Root open onOpenChange={(open) => !open && close()}>
-        <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 hidden bg-ink/80 lg:block" />
-          <Dialog.Content
-            aria-describedby="auth-description"
-            onOpenAutoFocus={(event) => {
-              event.preventDefault()
-              if (event.currentTarget instanceof HTMLElement) {
-                event.currentTarget.querySelector('input')?.focus()
-              }
-            }}
-            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ink px-7 pt-20 pb-10 lg:inset-auto lg:top-1/2 lg:left-1/2 lg:max-h-[calc(100vh-2rem)] lg:w-125 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:bg-surface-card lg:px-0 lg:pt-0 lg:pb-0"
+      <AuthDialog mode={mode} search={search} onClose={close} />
+    </>
+  )
+}
+
+type AuthDialogProps = {
+  mode: AuthMode
+  search: AuthSearch
+  onClose: () => void
+  onModeChange?: (mode: AuthMode) => void
+  onDone?: () => void
+}
+
+export function AuthDialog({ mode, search, onClose, onModeChange, onDone }: AuthDialogProps) {
+  return (
+    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 hidden bg-ink/80 lg:block" />
+        <Dialog.Content
+          aria-describedby="auth-description"
+          onOpenAutoFocus={(event) => {
+            event.preventDefault()
+            if (event.currentTarget instanceof HTMLElement) {
+              event.currentTarget.querySelector('input')?.focus()
+            }
+          }}
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ink px-7 pt-20 pb-10 lg:inset-auto lg:top-1/2 lg:left-1/2 lg:max-h-[calc(100vh-2rem)] lg:w-125 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:bg-surface-card lg:px-0 lg:pt-0 lg:pb-0"
+        >
+          <Dialog.Close
+            aria-label="Fechar"
+            className="absolute top-4 right-4 text-primary hover:text-primary-light"
           >
-            <Dialog.Close
-              aria-label="Fechar"
-              className="absolute top-4 right-4 text-primary hover:text-primary-light"
-            >
-              <CloseIcon aria-hidden />
-            </Dialog.Close>
+            <CloseIcon aria-hidden />
+          </Dialog.Close>
 
-            <div className="flex flex-col gap-10 lg:hidden">
-              <p
-                aria-hidden
-                className="text-center text-[32px] leading-none font-bold tracking-[0.1em]"
-              >
-                KURIO
-              </p>
-              <Dialog.Title className="text-xl leading-4 font-bold">
-                {copy[mode].mobileTitle}
-              </Dialog.Title>
-            </div>
-
-            <div className="hidden flex-col gap-10 px-12 pt-12 lg:flex">
-              <nav aria-label="Acesso" className="flex items-center justify-center gap-2">
-                <AuthTab to="/login" active={mode === 'login'} search={search}>
-                  Entrar
-                </AuthTab>
-                <span aria-hidden className="h-5 w-px bg-accent" />
-                <AuthTab to="/cadastro" active={mode === 'register'} search={search}>
-                  Criar conta
-                </AuthTab>
-              </nav>
-            </div>
-
+          <div className="flex flex-col gap-10 lg:hidden">
             <p
-              id="auth-description"
-              className={cn(
-                'mt-10 text-center text-[13px] leading-4 lg:block lg:px-12',
-                search.motivo !== 'expirada' && 'hidden',
-              )}
+              aria-hidden
+              className="text-center text-[32px] leading-none font-bold tracking-widest"
             >
-              {search.motivo === 'expirada' ? (
-                <span role="alert" className="text-text-accent">
-                  Sua sessão expirou. Entre novamente para continuar de onde parou.
-                </span>
-              ) : (
-                copy[mode].description
-              )}
+              KURIO
             </p>
+            <Dialog.Title className="text-xl leading-4 font-bold">
+              {copy[mode].mobileTitle}
+            </Dialog.Title>
+          </div>
 
-            <div className="mt-10 lg:mt-0">
-              {mode === 'login' ? (
-                <LoginForm redirect={search.redirect} />
-              ) : (
-                <RegisterForm redirect={search.redirect} />
-              )}
-            </div>
+          <div className="hidden flex-col gap-10 px-12 pt-12 lg:flex">
+            <nav aria-label="Acesso" className="flex items-center justify-center gap-2">
+              <AuthTab
+                to="/login"
+                active={mode === 'login'}
+                search={search}
+                onSelect={onModeChange && (() => onModeChange('login'))}
+              >
+                Entrar
+              </AuthTab>
+              <span aria-hidden className="h-5 w-px bg-accent" />
+              <AuthTab
+                to="/cadastro"
+                active={mode === 'register'}
+                search={search}
+                onSelect={onModeChange && (() => onModeChange('register'))}
+              >
+                Criar conta
+              </AuthTab>
+            </nav>
+          </div>
 
-            <SocialLogin redirect={search.redirect} />
+          <p
+            id="auth-description"
+            className={cn(
+              'mt-10 text-center text-[13px] leading-4 lg:block lg:px-12',
+              search.motivo !== 'expirada' && 'hidden',
+            )}
+          >
+            {search.motivo === 'expirada' ? (
+              <span role="alert" className="text-text-accent">
+                Sua sessão expirou. Entre novamente para continuar de onde parou.
+              </span>
+            ) : (
+              copy[mode].description
+            )}
+          </p>
 
-            <p className="mt-10 text-center text-[15px] leading-none text-text-secondary lg:hidden">
-              {mode === 'login' ? 'Novo na Kurio? ' : 'Já tem uma conta? '}
+          <div className="mt-10 lg:mt-0">
+            {mode === 'login' ? (
+              <LoginForm redirect={search.redirect} onDone={onDone} />
+            ) : (
+              <RegisterForm redirect={search.redirect} onDone={onDone} />
+            )}
+          </div>
+
+          <SocialLogin redirect={search.redirect} />
+
+          <p className="mt-10 text-center text-[15px] leading-none text-text-secondary lg:hidden">
+            {mode === 'login' ? 'Novo na Kurio? ' : 'Já tem uma conta? '}
+            {onModeChange ? (
+              <button
+                type="button"
+                onClick={() => onModeChange(mode === 'login' ? 'register' : 'login')}
+                className="text-text-accent hover:text-primary"
+              >
+                {mode === 'login' ? 'Crie uma conta' : 'Entre'}
+              </button>
+            ) : (
               <Link
                 to={mode === 'login' ? '/cadastro' : '/login'}
                 search={search}
@@ -118,13 +152,13 @@ export function AuthPage({ mode, search }: { mode: Mode; search: AuthSearch }) {
               >
                 {mode === 'login' ? 'Crie uma conta' : 'Entre'}
               </Link>
-            </p>
+            )}
+          </p>
 
-            <span aria-hidden className="mt-10 hidden h-2.5 shrink-0 bg-primary lg:block" />
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
-    </>
+          <span aria-hidden className="mt-10 hidden h-2.5 shrink-0 bg-primary lg:block" />
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
 
@@ -132,10 +166,11 @@ type AuthTabProps = {
   to: '/login' | '/cadastro'
   active: boolean
   search: AuthSearch
+  onSelect?: () => void
   children: ReactNode
 }
 
-function AuthTab({ to, active, search, children }: AuthTabProps) {
+function AuthTab({ to, active, search, onSelect, children }: AuthTabProps) {
   const label = (
     <span
       className={cn(
@@ -147,6 +182,13 @@ function AuthTab({ to, active, search, children }: AuthTabProps) {
     </span>
   )
   if (active) return <span aria-current="page">{label}</span>
+  if (onSelect) {
+    return (
+      <button type="button" onClick={onSelect}>
+        {label}
+      </button>
+    )
+  }
   return (
     <Link to={to} search={search} replace>
       {label}

@@ -10,10 +10,10 @@ type Errors = Partial<Record<'email' | 'password', string>>
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function LoginForm({ redirect }: { redirect?: string }) {
+export function LoginForm({ redirect, onDone }: { redirect?: string; onDone?: () => void }) {
   const [values, setValues] = useState({ email: '', password: '' })
   const [errors, setErrors] = useState<Errors>({})
-  const onSuccess = useAuthSuccess(redirect)
+  const onSuccess = useAuthSuccess(redirect, onDone)
   const mutation = useMutation({ mutationFn: login, onSuccess })
   const serverError = apiError(mutation.error)
 

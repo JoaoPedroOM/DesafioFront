@@ -134,3 +134,11 @@ export type SocialLoginInput = {
   email: string
   avatarUrl: string | null
 }
+
+export type Favorites = {
+  nftIds: string[]
+}
+
+export type FavoriteInput = {
+  nftId: string
+}

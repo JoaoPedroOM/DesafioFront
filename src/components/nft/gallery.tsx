@@ -3,14 +3,16 @@ import { Link, useRouter } from '@tanstack/react-router'
 import { Dialog } from 'radix-ui'
 import { X } from 'lucide-react'
 import ChevronLeftIcon from '@/assets/icons/chevron-left.svg?react'
-import HeartOutlineIcon from '@/assets/icons/heart-outline.svg?react'
 import ZoomIcon from '@/assets/icons/zoom.svg?react'
 import { cn } from '@/lib/utils'
+import { FavoriteButton } from './favorite-button'
 
 type GalleryProps = {
   name: string
   images: string[]
 }
+
+type MobileGalleryProps = GalleryProps & { nftId: string }
 
 export function Gallery({ name, images }: GalleryProps) {
   const [index, setIndex] = useState(0)
@@ -77,7 +79,7 @@ function ZoomDialog({ name, image }: { name: string; image: string }) {
   )
 }
 
-export function MobileGallery({ name, images }: GalleryProps) {
+export function MobileGallery({ nftId, name, images }: MobileGalleryProps) {
   const [index, setIndex] = useState(0)
   const router = useRouter()
   const canGoBack = router.history.canGoBack()
@@ -102,10 +104,12 @@ export function MobileGallery({ name, images }: GalleryProps) {
               <ChevronLeftIcon aria-hidden />
             </Link>
           )}
-          <span aria-disabled="true" className={cn(circle, 'text-primary')}>
-            <HeartOutlineIcon aria-hidden className="size-4" />
-            <span className="sr-only">Favoritar</span>
-          </span>
+          <FavoriteButton
+            nftId={nftId}
+            name={name}
+            className={cn(circle, 'hover:border-primary')}
+            iconClassName="size-4"
+          />
         </div>
         <div className="relative mx-auto w-full max-w-105">
           <img

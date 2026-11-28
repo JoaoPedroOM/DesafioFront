@@ -3,7 +3,12 @@ import { nftFixtures } from './fixtures/nfts'
 import { userFixtures, type MockUser } from './fixtures/users'
 
 const storageKey = 'kurio:mock-db'
-const schemaVersion = 5
+const schemaVersion = 6
+
+export type MockFavorite = {
+  userId: string
+  nftId: string
+}
 
 export type MockSession = {
   token: string
@@ -15,12 +20,13 @@ type Data = {
   nfts: Nft[]
   users: MockUser[]
   sessions: MockSession[]
+  favorites: MockFavorite[]
 }
 
 type Stored = Data & { schemaVersion: number }
 
 function seed(): Data {
-  return structuredClone({ nfts: nftFixtures, users: userFixtures, sessions: [] })
+  return structuredClone({ nfts: nftFixtures, users: userFixtures, sessions: [], favorites: [] })
 }
 
 function load(): Data {
@@ -29,7 +35,12 @@ function load(): Data {
     if (raw) {
       const stored = JSON.parse(raw) as Stored
       if (stored.schemaVersion === schemaVersion)
-        return { nfts: stored.nfts, users: stored.users, sessions: stored.sessions }
+        return {
+          nfts: stored.nfts,
+          users: stored.users,
+          sessions: stored.sessions,
+          favorites: stored.favorites,
+        }
     }
   } catch {
     return seed()
