@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { PagePlaceholder } from '@/components/layout/page-placeholder'
+import { CartPage } from '@/components/cart/cart-page'
 
 export const Route = createFileRoute('/carrinho')({
-  component: () => <PagePlaceholder title="Carrinho de NFTs" />,
+  component: CartPage,
 })

@@ -1,5 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query'
 import { createRootRouteWithContext, Link, Outlet, useLocation } from '@tanstack/react-router'
+import { GlobalAuthDialog } from '@/components/auth/global-auth-dialog'
 import { Container } from '@/components/layout/container'
 import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
@@ -30,6 +31,7 @@ function RootLayout() {
       </main>
       <Footer />
       <MobileTabBar />
+      <GlobalAuthDialog />
     </div>
   )
 }

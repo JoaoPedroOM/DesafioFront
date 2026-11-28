@@ -4,23 +4,20 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { Search, ShoppingCart } from 'lucide-react'
 import LogoutIcon from '@/assets/icons/logout.svg?react'
 import { sessionQuery } from '@/api/auth'
+import { cartQuery } from '@/api/cart'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { openAuthDialog } from '@/lib/auth-dialog'
 import { cn } from '@/lib/utils'
 import { Container } from './container'
 import { UserMenu } from './user-menu'
 
 const routesWithoutDivider = ['/mercado', '/carrinho', '/pagamento', '/pedidos']
 
-type HeaderProps = {
-  cartCount?: number
-}
-
-export function Header({ cartCount = 0 }: HeaderProps) {
-  const { pathname, href } = useLocation({
-    select: (location) => ({ pathname: location.pathname, href: location.href }),
-  })
+export function Header() {
+  const pathname = useLocation({ select: (location) => location.pathname })
   const session = useQuery(sessionQuery())
+  const cartCount = useQuery({ ...cartQuery(), select: (cart) => cart.items.length }).data ?? 0
   const showDivider = !routesWithoutDivider.some((route) => pathname.startsWith(route))
 
   return (
@@ -61,7 +58,11 @@ export function Header({ cartCount = 0 }: HeaderProps) {
             </Link>
             <Link
               to="/carrinho"
-              aria-label={cartCount > 0 ? `Carrinho, ${cartCount} itens` : 'Carrinho'}
+              aria-label={
+                cartCount > 0
+                  ? `Carrinho, ${cartCount} ${cartCount === 1 ? 'item' : 'itens'}`
+                  : 'Carrinho'
+              }
               className="relative flex h-6 w-7.75 items-center"
             >
               <ShoppingCart className="size-6" aria-hidden />
@@ -76,11 +77,9 @@ export function Header({ cartCount = 0 }: HeaderProps) {
             ) : session.isPending ? (
               <Skeleton className="size-8.75 rounded-full" />
             ) : (
-              <Button asChild className="h-8.75 w-25 gap-1 text-base">
-                <Link to="/login" search={{ redirect: href }}>
-                  <LogoutIcon className="size-5" aria-hidden />
-                  Entrar
-                </Link>
+              <Button className="h-8.75 w-25 gap-1 text-base" onClick={() => openAuthDialog()}>
+                <LogoutIcon className="size-5" aria-hidden />
+                Entrar
               </Button>
             )}
           </div>

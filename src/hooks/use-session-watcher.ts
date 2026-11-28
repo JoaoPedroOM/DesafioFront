@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
 import { sessionKey, sessionQuery } from '@/api/auth'
 import { sessionExpiredEvent } from '@/lib/api'
+import { openAuthDialog } from '@/lib/auth-dialog'
 import { clearPrivateQueries } from '@/lib/private-queries'
 import { isPrivatePath } from '@/lib/require-auth'
 import { clearToken } from '@/lib/session-token'
@@ -18,7 +19,7 @@ export function useSessionWatcher() {
       queryClient.setQueryData(sessionKey, null)
       const { pathname, href } = router.state.location
       if (isPrivatePath(pathname)) {
-        router.navigate({ to: '/login', search: { redirect: href, motivo: 'expirada' } })
+        openAuthDialog({ redirect: href, motivo: 'expirada' })
       }
     }
     window.addEventListener(sessionExpiredEvent, expire)

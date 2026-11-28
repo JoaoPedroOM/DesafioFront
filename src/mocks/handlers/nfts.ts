@@ -15,17 +15,11 @@ import {
   type NftTab,
 } from '@/types/api'
 import { db } from '../db'
+import { toUnits } from '../eth'
 import { getScenario } from '../scenario'
 
 const defaultPageSize = 9
 const maxPageSize = 48
-const decimals = 18
-
-function toUnits(value: string) {
-  const [whole, fraction = ''] = value.split('.')
-  return BigInt(whole + fraction.padEnd(decimals, '0').slice(0, decimals))
-}
-
 function isDecimal(value: string | null): value is string {
   return value !== null && /^\d+(\.\d+)?$/.test(value)
 }

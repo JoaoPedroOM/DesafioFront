@@ -6,10 +6,19 @@ type QuantityStepperProps = {
   value: number
   max: number
   onChange: (value: number) => void
-  size: 'desktop' | 'mobile'
+  size: 'desktop' | 'mobile' | 'cart'
+  label?: string
+  disabled?: boolean
 }
 
-export function QuantityStepper({ value, max, onChange, size }: QuantityStepperProps) {
+export function QuantityStepper({
+  value,
+  max,
+  onChange,
+  size,
+  label = 'Quantidade',
+  disabled = false,
+}: QuantityStepperProps) {
   const desktop = size === 'desktop'
   const button = cn(
     'flex items-center justify-center rounded-full border border-ink bg-primary text-black disabled:cursor-not-allowed disabled:opacity-40',
@@ -20,11 +29,11 @@ export function QuantityStepper({ value, max, onChange, size }: QuantityStepperP
   const icon = desktop ? 'size-6.5' : 'size-4'
 
   return (
-    <div role="group" aria-label="Quantidade" className="flex items-center gap-3">
+    <div role="group" aria-label={label} className="flex items-center gap-3">
       <button
         type="button"
         aria-label="Diminuir quantidade"
-        disabled={value <= 1}
+        disabled={disabled || value <= 1}
         onClick={() => onChange(value - 1)}
         className={button}
       >
@@ -34,7 +43,9 @@ export function QuantityStepper({ value, max, onChange, size }: QuantityStepperP
         aria-live="polite"
         className={cn(
           'min-w-3 text-center',
-          desktop ? 'text-xl leading-7' : 'text-lg leading-6.25 font-medium',
+          desktop && 'text-xl leading-7',
+          size === 'mobile' && 'text-lg leading-6.25 font-medium',
+          size === 'cart' && 'text-[17px] leading-6',
         )}
       >
         {value}
@@ -42,7 +53,7 @@ export function QuantityStepper({ value, max, onChange, size }: QuantityStepperP
       <button
         type="button"
         aria-label="Aumentar quantidade"
-        disabled={value >= max}
+        disabled={disabled || value >= max}
         onClick={() => onChange(value + 1)}
         className={button}
       >

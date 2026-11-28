@@ -142,3 +142,53 @@ export type Favorites = {
 export type FavoriteInput = {
   nftId: string
 }
+
+export type CartItem = {
+  id: string
+  nftId: string
+  name: string
+  image: string
+  tokenId: string
+  edition: EditionKind
+  quantity: number
+  available: number
+  unitPrice: string
+  lineTotal: string
+}
+
+export type CartQuote = {
+  subtotal: string
+  discount: string
+  networkFee: string
+  total: string
+}
+
+export type AppliedCoupon = {
+  code: string
+  percent: number
+}
+
+export type Cart = {
+  items: CartItem[]
+  coupon: AppliedCoupon | null
+  quote: CartQuote
+  version: number
+}
+
+export type AddCartItemInput = {
+  nftId: string
+  edition: EditionKind
+  quantity: number
+}
+
+export type UpdateCartItemInput = {
+  quantity: number
+}
+
+export type CouponInput = {
+  code: string
+}
+
+export type MergeCartInput = {
+  cartId: string
+}
