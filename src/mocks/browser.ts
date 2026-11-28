@@ -29,4 +29,9 @@ export async function startMocks() {
   }
 
   await setupWorker(...handlers).start({ onUnhandledRequest: 'bypass', quiet: true })
+  if (!navigator.serviceWorker.controller) {
+    console.error(
+      'A API simulada (MSW) não controla esta página. Este navegador pode bloquear service workers.',
+    )
+  }
 }

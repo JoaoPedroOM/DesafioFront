@@ -13,14 +13,16 @@ async function enableMocking() {
   await startMocks()
 }
 
-enableMocking().finally(() => {
-  createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <SocialAuthProvider>
-        <QueryClientProvider client={queryClient}>
-          <RouterProvider router={router} />
-        </QueryClientProvider>
-      </SocialAuthProvider>
-    </StrictMode>,
-  )
-})
+enableMocking()
+  .catch((error: unknown) => console.error('Não foi possível iniciar a API simulada (MSW).', error))
+  .finally(() => {
+    createRoot(document.getElementById('root')!).render(
+      <StrictMode>
+        <SocialAuthProvider>
+          <QueryClientProvider client={queryClient}>
+            <RouterProvider router={router} />
+          </QueryClientProvider>
+        </SocialAuthProvider>
+      </StrictMode>,
+    )
+  })

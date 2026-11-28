@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { AxiosError, type AxiosResponse } from 'axios'
 import type { ApiError } from '@/types/api'
 import { clearToken, getToken } from './session-token'
 
@@ -16,17 +16,35 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-api.interceptors.response.use(undefined, (error: unknown) => {
-  if (
-    axios.isAxiosError(error) &&
-    error.response?.status === 401 &&
-    error.config?.headers.get('Authorization')
-  ) {
-    clearToken()
-    window.dispatchEvent(new Event(sessionExpiredEvent))
-  }
-  return Promise.reject(error)
-})
+function isJson(response: AxiosResponse) {
+  return String(response.headers['content-type'] ?? '').includes('application/json')
+}
+
+api.interceptors.response.use(
+  (response) => {
+    if (response.status === 204 || isJson(response)) return response
+    return Promise.reject(
+      new AxiosError(
+        'Resposta inválida da API',
+        AxiosError.ERR_BAD_RESPONSE,
+        response.config,
+        response.request,
+        response,
+      ),
+    )
+  },
+  (error: unknown) => {
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 401 &&
+      error.config?.headers.get('Authorization')
+    ) {
+      clearToken()
+      window.dispatchEvent(new Event(sessionExpiredEvent))
+    }
+    return Promise.reject(error)
+  },
+)
 
 export function isNotFound(error: unknown) {
   return axios.isAxiosError(error) && error.response?.status === 404
