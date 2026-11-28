@@ -1,6 +1,9 @@
 import { useState } from 'react'
-import { Link } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import CartIcon from '@/assets/icons/cart.svg?react'
+import { addCartItem } from '@/api/cart'
+import { useCartMutation } from '@/hooks/use-cart'
+import { apiError } from '@/lib/api'
 import { formatEth } from '@/lib/format'
 import type { EditionKind, Nft } from '@/types/api'
 import { EditionPicker } from './edition-picker'
@@ -22,11 +25,36 @@ export function NftDetail({ nft }: { nft: Nft }) {
   const edition = nft.editions.find((item) => item.kind === editionKind) ?? nft.editions[0]
   const max = edition.available
   const soldOut = nft.editions.every((item) => item.available === 0)
+  const navigate = useNavigate()
+  const add = useCartMutation(addCartItem)
+  const [added, setAdded] = useState(false)
+  const cannotBuy = soldOut || max === 0 || add.isPending
+
+  const addToCart = (goToCart: boolean) => {
+    setAdded(false)
+    add.mutate(
+      { nftId: nft.id, edition: editionKind, quantity },
+      {
+        onSuccess: () => (goToCart ? navigate({ to: '/carrinho' }) : setAdded(true)),
+      },
+    )
+  }
+
+  const cartFeedback = add.isError ? (
+    <p role="alert" className="text-[13px] leading-4 text-error">
+      {apiError(add.error)?.message ?? 'Não foi possível adicionar ao carrinho. Tente novamente.'}
+    </p>
+  ) : added ? (
+    <p role="status" className="text-[13px] leading-4 text-success">
+      Adicionado ao carrinho.
+    </p>
+  ) : null
 
   const changeEdition = (kind: EditionKind) => {
     const next = nft.editions.find((item) => item.kind === kind)
     setEditionKind(kind)
     setQuantity((current) => Math.max(1, Math.min(current, next?.available ?? 1)))
+    setAdded(false)
   }
 
   const stock = soldOut ? (
@@ -99,8 +127,10 @@ export function NftDetail({ nft }: { nft: Nft }) {
                   <div className="flex gap-2">
                     <button
                       type="button"
-                      disabled
-                      className="flex h-10 w-32.5 items-center justify-center rounded-md bg-primary text-sm leading-5 font-bold text-ink"
+                      disabled={cannotBuy}
+                      aria-busy={add.isPending}
+                      onClick={() => addToCart(true)}
+                      className="flex h-10 w-32.5 items-center justify-center rounded-md bg-primary text-sm leading-5 font-bold text-ink hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       COMPRAR
                     </button>
@@ -115,6 +145,7 @@ export function NftDetail({ nft }: { nft: Nft }) {
                   </div>
                 </div>
                 {stock}
+                {cartFeedback}
               </div>
               <div className="flex w-77 flex-col gap-3">
                 {meta}
@@ -155,20 +186,24 @@ export function NftDetail({ nft }: { nft: Nft }) {
             <div className="flex gap-3">
               <button
                 type="button"
-                disabled
-                className="flex h-15 w-49 items-center justify-center rounded-[40px] bg-linear-to-r from-primary to-primary/80 text-base leading-5 font-bold text-ink"
+                disabled={cannotBuy}
+                aria-busy={add.isPending}
+                onClick={() => addToCart(true)}
+                className="flex h-15 w-49 items-center justify-center rounded-[40px] bg-linear-to-r from-primary to-primary/80 text-base leading-5 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Comprar NFT
               </button>
               <button
                 type="button"
-                disabled
+                disabled={cannotBuy}
+                onClick={() => addToCart(false)}
                 aria-label="Adicionar ao carrinho"
-                className="flex size-15 items-center justify-center rounded-full border border-border bg-surface-raised text-text-secondary"
+                className="flex size-15 items-center justify-center rounded-full border border-border bg-surface-raised text-text-secondary disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <CartIcon aria-hidden className="size-5" />
               </button>
             </div>
+            {cartFeedback}
           </div>
         </div>
       </div>

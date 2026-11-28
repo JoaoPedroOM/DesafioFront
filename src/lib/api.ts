@@ -1,5 +1,6 @@
 import axios, { AxiosError, type AxiosResponse } from 'axios'
 import type { ApiError } from '@/types/api'
+import { getCartId } from './cart-id'
 import { clearToken, getToken } from './session-token'
 
 export const sessionExpiredEvent = 'kurio:session-expired'
@@ -13,6 +14,7 @@ export const api = axios.create({
 api.interceptors.request.use((config) => {
   const token = getToken()
   if (token) config.headers.set('Authorization', `Bearer ${token}`)
+  config.headers.set('X-Cart-Id', getCartId())
   return config
 })
 

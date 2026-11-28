@@ -4,7 +4,7 @@ import { Link } from '@tanstack/react-router'
 import { relatedNftsQuery } from '@/api/nfts'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatEth } from '@/lib/format'
-import { cn } from '@/lib/utils'
+import { CarouselDots } from './carousel-dots'
 
 const perPage = 5
 
@@ -57,23 +57,7 @@ export function RelatedNfts({ nftId }: { nftId: string }) {
               </li>
             ))}
       </ul>
-      {pages > 1 && (
-        <div className="flex justify-center gap-2">
-          {Array.from({ length: pages }, (_, item) => (
-            <button
-              key={item}
-              type="button"
-              aria-label={`Página ${item + 1} de ${pages}`}
-              aria-current={item === page}
-              onClick={() => setPage(item)}
-              className={cn(
-                'size-3 rounded-full border-[1.3px] border-primary',
-                item === page && 'bg-primary',
-              )}
-            />
-          ))}
-        </div>
-      )}
+      <CarouselDots pages={pages} page={page} onChange={setPage} />
     </section>
   )
 }

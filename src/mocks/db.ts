@@ -1,13 +1,29 @@
-import type { Nft } from '@/types/api'
+import type { EditionKind, Nft } from '@/types/api'
+import { couponFixtures, type MockCoupon } from './fixtures/coupons'
 import { nftFixtures } from './fixtures/nfts'
 import { userFixtures, type MockUser } from './fixtures/users'
 
 const storageKey = 'kurio:mock-db'
-const schemaVersion = 6
+const schemaVersion = 7
 
 export type MockFavorite = {
   userId: string
   nftId: string
+}
+
+export type MockCartItem = {
+  id: string
+  nftId: string
+  edition: EditionKind
+  quantity: number
+}
+
+export type MockCart = {
+  id: string
+  userId: string | null
+  items: MockCartItem[]
+  couponCode: string | null
+  version: number
 }
 
 export type MockSession = {
@@ -21,12 +37,21 @@ type Data = {
   users: MockUser[]
   sessions: MockSession[]
   favorites: MockFavorite[]
+  carts: MockCart[]
+  coupons: MockCoupon[]
 }
 
 type Stored = Data & { schemaVersion: number }
 
 function seed(): Data {
-  return structuredClone({ nfts: nftFixtures, users: userFixtures, sessions: [], favorites: [] })
+  return structuredClone({
+    nfts: nftFixtures,
+    users: userFixtures,
+    sessions: [],
+    favorites: [],
+    carts: [],
+    coupons: couponFixtures,
+  })
 }
 
 function load(): Data {
@@ -40,6 +65,8 @@ function load(): Data {
           users: stored.users,
           sessions: stored.sessions,
           favorites: stored.favorites,
+          carts: stored.carts,
+          coupons: stored.coupons,
         }
     }
   } catch {
