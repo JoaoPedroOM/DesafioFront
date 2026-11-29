@@ -27,8 +27,18 @@ function RootLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <a
+        href="#conteudo"
+        className="sr-only z-50 rounded-md bg-primary px-4 py-2 font-bold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+      >
+        Pular para o conteúdo
+      </a>
       <Header />
-      <main className={cn('flex-1 lg:pb-24', hasTabBar(pathname) && 'pb-31.5')}>
+      <main
+        id="conteudo"
+        tabIndex={-1}
+        className={cn('flex-1 outline-none lg:pb-24', hasTabBar(pathname) && 'pb-31.5')}
+      >
         <Outlet />
       </main>
       <Footer />

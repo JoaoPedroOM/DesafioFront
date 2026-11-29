@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query'
-import { api } from '@/lib/api'
+import { api, isNotFound } from '@/lib/api'
 import type {
   ConnectWalletInput,
   CreateOrderInput,
@@ -21,6 +21,7 @@ export function orderQuery(orderId: string) {
       return data
     },
     refetchInterval: (query) => (query.state.data?.status === 'pendente' ? 10_000 : false),
+    retry: (count, error) => !isNotFound(error) && count < 1,
   })
 }
 

@@ -5,7 +5,7 @@ import { userFixtures, type MockUser } from './fixtures/users'
 import { walletFixtures, type MockWallet } from './fixtures/wallets'
 
 const storageKey = 'kurio:mock-db'
-const schemaVersion = 9
+const schemaVersion = 10
 
 export type MockFavorite = {
   userId: string

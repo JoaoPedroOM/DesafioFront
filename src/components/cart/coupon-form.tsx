@@ -41,7 +41,7 @@ export function CouponForm({ coupon, variant }: CouponFormProps) {
       </label>
       <div
         className={cn(
-          'flex overflow-hidden',
+          'flex overflow-hidden focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary/50',
           desktop
             ? 'h-10 rounded-[3px] border border-primary'
             : 'h-12.5 rounded-full border border-border bg-surface-card shadow-[0_6px_20px_#0a060473]',

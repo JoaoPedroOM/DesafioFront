@@ -1,8 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { PagePlaceholder } from '@/components/layout/page-placeholder'
+import { OrderPage } from '@/components/order/order-page'
 import { requireAuth } from '@/lib/require-auth'
 
 export const Route = createFileRoute('/pedidos/$orderId')({
   beforeLoad: requireAuth,
-  component: () => <PagePlaceholder title="Confirmação de pedido" />,
+  component: OrderRoute,
 })
+
+function OrderRoute() {
+  const { orderId } = Route.useParams()
+  return <OrderPage key={orderId} orderId={orderId} />
+}

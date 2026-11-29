@@ -24,8 +24,10 @@ export function GlobalAuthDialog() {
     shouldBlockFn: async ({ next }) => {
       if (!isPrivatePath(next.pathname)) return false
       const hadToken = Boolean(getToken())
-      const session = await queryClient.fetchQuery({ ...sessionQuery(), staleTime: 0 })
-      if (session) return false
+      const session = await queryClient
+        .fetchQuery({ ...sessionQuery(), staleTime: 0 })
+        .catch(() => undefined)
+      if (session !== null) return false
       openAuthDialog({ redirect: next.pathname, motivo: hadToken ? 'expirada' : undefined })
       return true
     },

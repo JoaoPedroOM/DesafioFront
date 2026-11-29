@@ -272,6 +272,7 @@ export type Order = {
   buyer: CheckoutBuyer
   provider: WalletProvider
   failureReason: string | null
+  transactionHash: string | null
   createdAt: string
   updatedAt: string
   version: number
