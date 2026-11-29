@@ -2,7 +2,7 @@
 
 Solução do [desafio frontend](https://github.com/junglegaming/frontend-challenge) seguindo o [layout no Figma](https://www.figma.com/design/Ff0SksUi7UFtPWUO8kyNtw/Frontend-Challenge?node-id=2-2): descoberta, compra e conta do colecionador em desktop e mobile, com API REST e eventos Socket.IO simulados por MSW.
 
-- Aplicação publicada: _URL da Vercel_
+- Aplicação publicada: https://kurio-marketplace-alpha.vercel.app
 - Arquitetura, contratos e decisões: [ARCHITECTURE.md](ARCHITECTURE.md)
 - Resultados do Lighthouse: [lighthouse/results.md](lighthouse/results.md)
 
