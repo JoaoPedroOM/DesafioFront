@@ -282,3 +282,18 @@ export type CreateOrderInput = {
   provider: WalletProvider
   quoteTotal: string
 }
+
+export const realtimeEventTypes = ['nft.updated', 'order.updated'] as const
+
+export type RealtimeEventType = (typeof realtimeEventTypes)[number]
+
+export type RealtimeEvent<T> = {
+  id: string
+  type: RealtimeEventType
+  resourceId: string
+  version: number
+  emittedAt: string
+  data: T
+}
+
+export type NftUpdate = Pick<Nft, 'id' | 'price' | 'editions' | 'version'>

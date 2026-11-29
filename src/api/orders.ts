@@ -20,7 +20,7 @@ export function orderQuery(orderId: string) {
       const { data } = await api.get<Order>(`/orders/${orderId}`, { signal })
       return data
     },
-    refetchInterval: (query) => (query.state.data?.status === 'pendente' ? 1000 : false),
+    refetchInterval: (query) => (query.state.data?.status === 'pendente' ? 10_000 : false),
   })
 }
 

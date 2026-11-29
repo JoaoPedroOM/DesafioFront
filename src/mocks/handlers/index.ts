@@ -1,4 +1,5 @@
 import { http } from 'msw'
+import { realtimeHandler } from '../realtime'
 import { simulateNetwork } from '../scenario'
 import { authHandlers } from './auth'
 import { cartHandlers } from './cart'
@@ -17,4 +18,5 @@ export const handlers = [
   ...profileHandlers,
   ...walletHandlers,
   ...orderHandlers,
+  realtimeHandler,
 ]
