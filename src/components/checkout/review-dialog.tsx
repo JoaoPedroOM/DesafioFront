@@ -28,6 +28,10 @@ export function ReviewDialog({ userId, cart, buyer, provider, onClose }: ReviewD
   const order = useQuery({ ...orderQuery(orderId ?? ''), enabled: Boolean(orderId) })
   const status = order.data?.status
   const busy = place.isPending || status === 'pendente'
+  const [reviewedTotal, setReviewedTotal] = useState(cart.quote.total)
+  const outdated = !orderId && cart.quote.total !== reviewedTotal
+  const unavailable = cart.items.some((item) => item.quantity > item.available)
+  const blocked = outdated || unavailable
 
   const { finish } = place
 
@@ -52,16 +56,26 @@ export function ReviewDialog({ userId, cart, buyer, provider, onClose }: ReviewD
     setOrderId(null)
   }
 
+  const acceptTotal = () => {
+    place.reset()
+    setReviewedTotal(cart.quote.total)
+  }
+
+  const quoteChanged = apiError(place.error)?.code === 'QUOTE_CHANGED'
+
   const failure =
-    status === 'recusado'
-      ? (order.data?.failureReason ?? 'O pagamento foi recusado.')
-      : place.isError
-        ? isTimeout(place.error)
-          ? 'A confirmação demorou demais. Tente novamente: o mesmo pedido será recuperado.'
-          : (apiError(place.error)?.message ?? 'Não foi possível enviar o pedido. Tente novamente.')
-        : order.isError
-          ? 'Não foi possível consultar o pedido. Tente novamente.'
-          : null
+    blocked && quoteChanged
+      ? null
+      : status === 'recusado'
+        ? (order.data?.failureReason ?? 'O pagamento foi recusado.')
+        : place.isError
+          ? isTimeout(place.error)
+            ? 'A confirmação demorou demais. Tente novamente: o mesmo pedido será recuperado.'
+            : (apiError(place.error)?.message ??
+              'Não foi possível enviar o pedido. Tente novamente.')
+          : order.isError
+            ? 'Não foi possível consultar o pedido. Tente novamente.'
+            : null
 
   return (
     <Dialog.Root open onOpenChange={(open) => !open && !busy && onClose()}>
@@ -139,6 +153,17 @@ export function ReviewDialog({ userId, cart, buyer, provider, onClose }: ReviewD
                     ? 'Pagamento confirmado.'
                     : ''}
             </p>
+            {outdated && (
+              <p role="alert" className="text-[13px] leading-4 text-error">
+                Os valores mudaram desde a revisão: o total agora é {formatEth(cart.quote.total)}.
+                Confirme o novo total para continuar.
+              </p>
+            )}
+            {unavailable && (
+              <p role="alert" className="text-[13px] leading-4 text-error">
+                Um item não tem mais a quantidade escolhida. Revise o carrinho antes de pagar.
+              </p>
+            )}
             {failure && (
               <p role="alert" className="text-[13px] leading-4 text-error">
                 {failure}
@@ -152,13 +177,21 @@ export function ReviewDialog({ userId, cart, buyer, provider, onClose }: ReviewD
               >
                 Tentar novamente
               </button>
+            ) : outdated && !unavailable ? (
+              <button
+                type="button"
+                onClick={acceptTotal}
+                className="h-11.25 rounded-lg bg-primary text-base font-bold text-ink hover:bg-primary-dark"
+              >
+                Confirmar novo total
+              </button>
             ) : (
               <button
                 type="button"
-                disabled={busy || status === 'confirmado'}
+                disabled={busy || blocked || status === 'confirmado'}
                 aria-busy={busy}
                 onClick={pay}
-                className="h-11.25 rounded-lg bg-primary text-base font-bold text-ink hover:bg-primary-dark disabled:cursor-wait disabled:opacity-70"
+                className="h-11.25 rounded-lg bg-primary text-base font-bold text-ink hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-70 aria-busy:cursor-wait"
               >
                 {busy ? 'Processando...' : `Pagar ${formatEth(cart.quote.total)}`}
               </button>

@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useWalletConnection } from '@/hooks/use-wallet-connection'
 import type { Cart, CheckoutBuyer, Profile, Wallet, Wallets, WalletProvider } from '@/types/api'
+import { CartNotices } from '@/components/cart/cart-notices'
 import { BuyerForm } from './buyer-form'
 import {
   toBuyer,
@@ -29,15 +30,6 @@ export function CheckoutPage() {
   const failed = cart.isError || profile.isError || wallets.isError
 
   if (cart.data && profile.data && wallets.data) {
-    if (cart.data.items.length === 0) {
-      return (
-        <Notice text="Seu carrinho está vazio.">
-          <Link to="/" hash="catalogo" className="text-[15px] text-text-accent hover:text-primary">
-            Continuar explorando
-          </Link>
-        </Notice>
-      )
-    }
     return <CheckoutContent cart={cart.data} profile={profile.data} wallets={wallets.data} />
   }
 
@@ -153,6 +145,16 @@ function CheckoutContent({ cart, profile, wallets }: CheckoutContentProps) {
     open(toBuyer(walletValues))
   }
 
+  if (cart.items.length === 0 && !review) {
+    return (
+      <Notice text="Seu carrinho está vazio.">
+        <Link to="/" hash="catalogo" className="text-[15px] text-text-accent hover:text-primary">
+          Continuar explorando
+        </Link>
+      </Notice>
+    )
+  }
+
   return (
     <>
       <Container className="hidden flex-col gap-3 pt-8 lg:flex">
@@ -167,6 +169,7 @@ function CheckoutContent({ cart, profile, wallets }: CheckoutContentProps) {
           </Link>{' '}
           / <span aria-current="page">Pagamento</span>
         </nav>
+        <CartNotices />
         <div className="mt-6 flex items-start gap-8">
           <BuyerForm
             values={values}

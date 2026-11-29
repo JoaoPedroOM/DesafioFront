@@ -8,6 +8,8 @@ import {
   type WalletConnection,
 } from '@/types/api'
 import { db, persist, type MockOrder } from '../db'
+import { publishNft } from '../nft-events'
+import { publish } from '../realtime'
 import { getScenario } from '../scenario'
 import { authenticate, unauthorized } from '../session'
 import { usernamePattern } from '../users'
@@ -46,6 +48,7 @@ function finish(order: MockOrder, status: 'confirmado' | 'recusado', reason: str
   order.failureReason = reason
   order.updatedAt = new Date().toISOString()
   order.version += 1
+  publish('order.updated', order.id, order.version, toOrder(order), order.userId)
 }
 
 function settle(order: MockOrder) {
@@ -57,11 +60,14 @@ function settle(order: MockOrder) {
   } else if (order.items.some((item) => availableFor(item) < item.quantity)) {
     finish(order, 'recusado', 'Uma das edições esgotou durante o pagamento.')
   } else {
+    const touched = new Set<string>()
     order.items.forEach((item) => {
-      const edition = db.nfts
-        .find((nft) => nft.id === item.nftId)
-        ?.editions.find((entry) => entry.kind === item.edition)
-      if (edition) edition.available -= item.quantity
+      const nft = db.nfts.find((entry) => entry.id === item.nftId)
+      const edition = nft?.editions.find((entry) => entry.kind === item.edition)
+      if (!nft || !edition) return
+      edition.available -= item.quantity
+      if (!touched.has(nft.id)) nft.version += 1
+      touched.add(nft.id)
     })
     const cart = cartFor({ userId: order.userId, cartId: null })
     cart.items = cart.items.filter(
@@ -71,6 +77,7 @@ function settle(order: MockOrder) {
     cart.couponCode = null
     touch(cart)
     finish(order, 'confirmado', null)
+    db.nfts.filter((nft) => touched.has(nft.id)).forEach(publishNft)
   }
   persist()
 }
@@ -195,6 +202,7 @@ export const orderHandlers = [
     }
     db.orders.push(order)
     persist()
+    setTimeout(() => settle(order), processingMs + 50)
 
     if (getScenario() === 'timeout-pedido') await delay(timeoutDelayMs)
     return HttpResponse.json(toOrder(order), { status: 201 })

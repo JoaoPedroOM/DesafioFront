@@ -7,6 +7,7 @@ import { Header } from '@/components/layout/header'
 import { MobileTabBar } from '@/components/layout/mobile-tab-bar'
 import { hasTabBar } from '@/components/layout/tab-bar-routes'
 import { Button } from '@/components/ui/button'
+import { useRealtime } from '@/hooks/use-realtime'
 import { useSessionWatcher } from '@/hooks/use-session-watcher'
 import { cn } from '@/lib/utils'
 
@@ -21,6 +22,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 
 function RootLayout() {
   useSessionWatcher()
+  useRealtime()
   const pathname = useLocation({ select: (location) => location.pathname })
 
   return (

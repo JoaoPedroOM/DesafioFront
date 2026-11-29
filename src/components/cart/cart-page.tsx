@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { apiError } from '@/lib/api'
 import type { Cart } from '@/types/api'
 import { AlsoViewed } from './also-viewed'
+import { CartNotices } from './cart-notices'
 import { CartRow } from './cart-row'
 import { CouponForm } from './coupon-form'
 import { MobileCartItem } from './mobile-cart-item'
@@ -65,6 +66,7 @@ export function CartPage() {
             </Link>{' '}
             / <span aria-current="page">Carrinho</span>
           </nav>
+          <CartNotices />
           {state === 'loading' && <DesktopSkeleton />}
           {state === 'error' && errorMessage}
           {state === 'empty' && emptyMessage}
@@ -99,6 +101,7 @@ export function CartPage() {
           <h1 className="text-xl leading-4 font-bold">Carrinho de NFTs</h1>
         </header>
         <div className="flex flex-col gap-5.5 px-7 pt-5 pb-8">
+          <CartNotices />
           {state === 'loading' &&
             Array.from({ length: 3 }, (_, index) => (
               <Skeleton key={index} className="h-25 rounded-[14px]" />

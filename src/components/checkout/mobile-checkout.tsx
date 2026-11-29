@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { DropdownMenu } from 'radix-ui'
 import MoreIcon from '@/assets/icons/more.svg?react'
+import { CartNotices } from '@/components/cart/cart-notices'
 import { BackButton } from '@/components/layout/back-button'
 import type { useWalletConnection } from '@/hooks/use-wallet-connection'
 import { formatEth } from '@/lib/format'
@@ -136,6 +137,7 @@ export function MobileCheckout({
         />
       </section>
 
+      <CartNotices className="mx-4 mt-4" />
       <p className="mx-4 mt-2 flex items-center justify-end gap-4">
         <span className="text-base leading-4 font-bold">Total:</span>
         <span className="text-lg leading-4 font-bold text-text-accent">
