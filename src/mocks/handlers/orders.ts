@@ -136,6 +136,17 @@ export const orderHandlers = [
       return HttpResponse.json(toOrder(existing))
     }
 
+    const pending = db.orders.filter(
+      (order) => order.userId === auth.user.id && order.status === 'pendente',
+    )
+    pending.forEach(settle)
+    if (pending.some((order) => order.status === 'pendente')) {
+      return error(409, {
+        code: 'CONFLICT',
+        message: 'Você já tem um pagamento em processamento. Aguarde a confirmação.',
+      })
+    }
+
     const cart = cartFor({ userId: auth.user.id, cartId: null })
     const current = toCart(cart)
     if (current.items.length === 0) {

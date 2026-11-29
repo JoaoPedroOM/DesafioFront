@@ -226,6 +226,7 @@ function CheckoutContent({ cart, profile, wallets }: CheckoutContentProps) {
 
       {review && (
         <ReviewDialog
+          userId={profile.id}
           cart={cart}
           buyer={review.buyer}
           provider={review.provider}

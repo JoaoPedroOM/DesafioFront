@@ -13,20 +13,27 @@ import type { Cart, CheckoutBuyer, WalletProvider } from '@/types/api'
 import { shortAddress } from './checkout-values'
 
 type ReviewDialogProps = {
+  userId: string
   cart: Cart
   buyer: CheckoutBuyer
   provider: WalletProvider
   onClose: () => void
 }
 
-export function ReviewDialog({ cart, buyer, provider, onClose }: ReviewDialogProps) {
+export function ReviewDialog({ userId, cart, buyer, provider, onClose }: ReviewDialogProps) {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
-  const place = usePlaceOrder()
+  const place = usePlaceOrder(userId)
   const [orderId, setOrderId] = useState<string | null>(null)
   const order = useQuery({ ...orderQuery(orderId ?? ''), enabled: Boolean(orderId) })
   const status = order.data?.status
   const busy = place.isPending || status === 'pendente'
+
+  const { finish } = place
+
+  useEffect(() => {
+    if (status === 'confirmado' || status === 'recusado') finish()
+  }, [status, finish])
 
   useEffect(() => {
     if (status !== 'confirmado' || !orderId) return
