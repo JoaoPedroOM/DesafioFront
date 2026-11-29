@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { PagePlaceholder } from '@/components/layout/page-placeholder'
+import { WalletsPage } from '@/components/account/wallets-page'
 import { requireAuth } from '@/lib/require-auth'
 
 export const Route = createFileRoute('/carteiras')({
   beforeLoad: requireAuth,
-  component: () => <PagePlaceholder title="Carteiras" />,
+  component: WalletsPage,
 })

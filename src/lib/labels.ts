@@ -1,4 +1,4 @@
-import type { Category, Network, NftSort, NftTab } from '@/types/api'
+import type { Category, Network, NftSort, NftTab, WalletKind } from '@/types/api'
 
 export const categoryLabels: Record<Category, string> = {
   'arte-digital': 'Arte digital',
@@ -28,4 +28,11 @@ export const sortLabels: Record<NftSort, string> = {
   recentes: 'Listados recentemente',
   'menor-preco': 'Menor preço',
   'maior-preco': 'Maior preço',
+}
+
+export const walletKindLabels: Record<WalletKind, string> = {
+  walletconnect: 'WalletConnect',
+  metamask: 'MetaMask',
+  coinbase: 'Coinbase Wallet',
+  phantom: 'Phantom',
 }
