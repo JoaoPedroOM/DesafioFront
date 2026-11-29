@@ -26,7 +26,8 @@ function error(status: number, body: ApiError) {
 }
 
 function toOrder(order: MockOrder): Order {
-  const { id, status, items, coupon, quote, buyer, provider, failureReason } = order
+  const { id, status, items, coupon, quote, buyer, provider, failureReason, transactionHash } =
+    order
   const { createdAt, updatedAt, version } = order
   return {
     id,
@@ -37,6 +38,7 @@ function toOrder(order: MockOrder): Order {
     buyer,
     provider,
     failureReason,
+    transactionHash,
     createdAt,
     updatedAt,
     version,
@@ -76,10 +78,22 @@ function settle(order: MockOrder) {
     )
     cart.couponCode = null
     touch(cart)
+    order.transactionHash = `0x${[...crypto.getRandomValues(new Uint8Array(32))].map((byte) => byte.toString(16).padStart(2, '0')).join('')}`
     finish(order, 'confirmado', null)
     db.nfts.filter((nft) => touched.has(nft.id)).forEach(publishNft)
   }
   persist()
+}
+
+const resumeDelayMs = 1000
+
+export function resumePendingOrders() {
+  db.orders
+    .filter((order) => order.status === 'pendente')
+    .forEach((order) => {
+      const remaining = Date.parse(order.createdAt) + processingMs + 50 - Date.now()
+      setTimeout(() => settle(order), Math.max(resumeDelayMs, remaining))
+    })
 }
 
 export const orderHandlers = [
@@ -196,6 +210,7 @@ export const orderHandlers = [
       buyer,
       provider,
       failureReason: null,
+      transactionHash: null,
       createdAt: now,
       updatedAt: now,
       version: 1,

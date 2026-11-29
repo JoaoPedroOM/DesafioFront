@@ -6,6 +6,7 @@ export type AuthDialogRequest = AuthSearch & {
 }
 
 let request: AuthDialogRequest | null = null
+let returnFocus: HTMLElement | null = null
 const listeners = new Set<() => void>()
 
 function emit() {
@@ -20,6 +21,9 @@ function subscribe(listener: () => void) {
 }
 
 export function openAuthDialog(next: Partial<AuthDialogRequest> = {}) {
+  if (!request && document.activeElement instanceof HTMLElement) {
+    returnFocus = document.activeElement
+  }
   request = { mode: 'login', ...next }
   emit()
 }
@@ -31,6 +35,9 @@ export function setAuthDialogMode(mode: AuthDialogRequest['mode']) {
 export function closeAuthDialog() {
   request = null
   emit()
+  const target = returnFocus
+  returnFocus = null
+  if (target?.isConnected) setTimeout(() => target.focus())
 }
 
 export function useAuthDialogRequest() {

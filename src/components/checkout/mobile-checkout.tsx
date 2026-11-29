@@ -57,7 +57,7 @@ export function MobileCheckout({
             </Link>
           </p>
         ) : (
-          <div role="radiogroup" aria-label="Carteira cadastrada" className="flex flex-col gap-4">
+          <div role="group" aria-label="Carteira cadastrada" className="flex flex-col gap-4">
             {wallets.map((wallet) => {
               const checked = wallet.slot === slot
               return (
@@ -70,8 +70,7 @@ export function MobileCheckout({
                 >
                   <button
                     type="button"
-                    role="radio"
-                    aria-checked={checked}
+                    aria-pressed={checked}
                     onClick={() => onSlotChange(wallet.slot)}
                     className="flex h-full flex-1 items-start gap-4 pt-3.75 pr-12 pl-5 text-left"
                   >

@@ -32,7 +32,7 @@ export function WalletsPage() {
       ) : (
         <div aria-busy className="flex flex-col gap-8">
           <span className="sr-only">Carregando carteiras...</span>
-          <Skeleton className="h-9.75 w-162" />
+          <Skeleton className="h-9.75 w-full max-w-162" />
           <div className="grid gap-6 lg:grid-cols-2">
             {Array.from({ length: 10 }, (_, index) => (
               <Skeleton key={index} className="h-19.75" />

@@ -1,6 +1,7 @@
 import { setupWorker } from 'msw/browser'
 import { resetDb } from './db'
 import { handlers } from './handlers'
+import { resumePendingOrders } from './handlers/orders'
 import { publishStaleNft, updateNft, type NftChanges } from './nft-events'
 import { connectedClients, dropConnections, replayLastEvent } from './realtime'
 import { getScenario, scenarios, setScenario, type Scenario } from './scenario'
@@ -41,6 +42,7 @@ export async function startMocks() {
   }
 
   await setupWorker(...handlers).start({ onUnhandledRequest: 'bypass', quiet: true })
+  resumePendingOrders()
   if (!navigator.serviceWorker.controller) {
     console.error(
       'A API simulada (MSW) não controla esta página. Este navegador pode bloquear service workers.',

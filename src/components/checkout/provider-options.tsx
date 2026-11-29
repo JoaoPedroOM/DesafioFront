@@ -60,7 +60,7 @@ export function ProviderOptions({
   return (
     <div className="flex flex-col gap-3">
       <div
-        role="radiogroup"
+        role="group"
         aria-label="Carteira para pagamento"
         className={cn('flex flex-col', desktop ? 'gap-3' : 'gap-4')}
       >
@@ -71,8 +71,7 @@ export function ProviderOptions({
             <button
               key={provider}
               type="button"
-              role="radio"
-              aria-checked={checked}
+              aria-pressed={checked}
               aria-describedby={checked ? statusId : undefined}
               onClick={() => onChoose(provider)}
               className={cn(

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { cartQuery } from '@/api/cart'
@@ -95,6 +95,7 @@ function CheckoutContent({ cart, profile, wallets }: CheckoutContentProps) {
   const [slot, setSlot] = useState(registered[0]?.slot ?? null)
   const [alert, setAlert] = useState<string | null>(null)
   const [review, setReview] = useState<Review | null>(null)
+  const returnFocus = useRef<HTMLElement | null>(null)
 
   const change = <K extends keyof CheckoutValues>(name: K, value: CheckoutValues[K]) => {
     setAlert(null)
@@ -118,6 +119,8 @@ function CheckoutContent({ cart, profile, wallets }: CheckoutContentProps) {
       return
     }
     setAlert(null)
+    returnFocus.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
     setReview({ buyer, provider: connection.selected })
   }
 
@@ -233,7 +236,11 @@ function CheckoutContent({ cart, profile, wallets }: CheckoutContentProps) {
           cart={cart}
           buyer={review.buyer}
           provider={review.provider}
-          onClose={() => setReview(null)}
+          onClose={() => {
+            setReview(null)
+            const target = returnFocus.current
+            if (target?.isConnected) setTimeout(() => target.focus())
+          }}
         />
       )}
     </>
