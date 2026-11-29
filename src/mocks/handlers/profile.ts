@@ -5,8 +5,7 @@ import type { MockUser } from '../fixtures/users'
 import { authenticate, hashPassword, unauthorized } from '../session'
 import { usernamePattern } from '../users'
 import { conflict, emailPattern, text, validationError } from '../validation'
-
-export const ensPattern = /^[a-z0-9-]{3,}$/
+import { ensPattern } from '../wallet-rules'
 
 const avatarPattern = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/
 const maxAvatarLength = 700_000

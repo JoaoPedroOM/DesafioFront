@@ -34,7 +34,7 @@ function findOwner(request: Request): Owner | 'expired' | null {
   return cartId && cartIdPattern.test(cartId) ? { userId: null, cartId } : null
 }
 
-function cartFor(owner: Owner) {
+export function cartFor(owner: Owner) {
   let cart = owner.userId
     ? db.carts.find((item) => item.userId === owner.userId)
     : db.carts.find((item) => item.userId === null && item.id === owner.cartId)
@@ -51,17 +51,17 @@ function cartFor(owner: Owner) {
   return cart
 }
 
-function availableFor(item: Pick<MockCartItem, 'nftId' | 'edition'>) {
+export function availableFor(item: Pick<MockCartItem, 'nftId' | 'edition'>) {
   const nft = db.nfts.find((entry) => entry.id === item.nftId)
   return nft?.editions.find((edition) => edition.kind === item.edition)?.available ?? 0
 }
 
-function touch(cart: MockCart) {
+export function touch(cart: MockCart) {
   cart.version += 1
   persist()
 }
 
-function toCart(cart: MockCart): Cart {
+export function toCart(cart: MockCart): Cart {
   const lines = cart.items.flatMap((item) => {
     const nft = db.nfts.find((entry) => entry.id === item.nftId)
     if (!nft) return []

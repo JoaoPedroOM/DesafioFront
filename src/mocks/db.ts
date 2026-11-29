@@ -1,11 +1,11 @@
-import type { EditionKind, Nft } from '@/types/api'
+import type { EditionKind, Nft, Order } from '@/types/api'
 import { couponFixtures, type MockCoupon } from './fixtures/coupons'
 import { nftFixtures } from './fixtures/nfts'
 import { userFixtures, type MockUser } from './fixtures/users'
 import { walletFixtures, type MockWallet } from './fixtures/wallets'
 
 const storageKey = 'kurio:mock-db'
-const schemaVersion = 8
+const schemaVersion = 9
 
 export type MockFavorite = {
   userId: string
@@ -27,6 +27,13 @@ export type MockCart = {
   version: number
 }
 
+export type MockOrder = Order & {
+  userId: string
+  idempotencyKey: string
+  payload: string
+  outcome: 'confirmado' | 'recusado'
+}
+
 export type MockSession = {
   token: string
   userId: string
@@ -41,6 +48,7 @@ type Data = {
   carts: MockCart[]
   coupons: MockCoupon[]
   wallets: MockWallet[]
+  orders: MockOrder[]
 }
 
 type Stored = Data & { schemaVersion: number }
@@ -54,6 +62,7 @@ function seed(): Data {
     carts: [],
     coupons: couponFixtures,
     wallets: walletFixtures,
+    orders: [],
   })
 }
 
@@ -71,6 +80,7 @@ function load(): Data {
           carts: stored.carts,
           coupons: stored.coupons,
           wallets: stored.wallets,
+          orders: stored.orders,
         }
     }
   } catch {
