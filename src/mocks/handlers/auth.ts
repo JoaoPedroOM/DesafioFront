@@ -25,6 +25,7 @@ export const authHandlers = [
     if (password.length < 8) fields.password = 'A senha precisa ter pelo menos 8 caracteres.'
     if (Object.keys(fields).length) return validationError(fields)
 
+    const passwordHash = await hashPassword(password)
     if (db.users.some((user) => user.email === email)) {
       return conflict('Este e-mail já está cadastrado.', {
         email: 'Este e-mail já está cadastrado. Entre com sua conta.',
@@ -39,7 +40,7 @@ export const authHandlers = [
       ensName: '',
       walletAlias: '',
       avatarUrl: null,
-      passwordHash: await hashPassword(password),
+      passwordHash,
     }
     db.users.push(user)
     persist()

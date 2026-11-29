@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { walletsQuery } from '@/api/wallets'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -50,13 +50,24 @@ function WalletSections({ wallets }: { wallets: Wallets }) {
   const [secondaryForm, setSecondaryForm] = useState<WalletValues | null>(null)
   const [sameAsPrincipal, setSameAsPrincipal] = useState(false)
   const [secondaryKey, setSecondaryKey] = useState(0)
+  const secondaryDraft = useRef<WalletValues | null>(null)
+  const beforeCopy = useRef<WalletValues | null>(null)
   const showPrincipal = Boolean(principal) || addingPrincipal
   const secondaryValues = secondaryForm ?? (secundaria ? toWalletValues(secundaria) : null)
 
   const toggleSame = (checked: boolean) => {
     setSameAsPrincipal(checked)
     if (!principal) return
-    setSecondaryForm(checked ? toWalletValues(principal) : { ...emptyWallet })
+    if (checked) {
+      beforeCopy.current = secondaryDraft.current ?? secondaryValues
+      setSecondaryForm(toWalletValues(principal))
+    } else {
+      setSecondaryForm(
+        beforeCopy.current ?? (secundaria ? toWalletValues(secundaria) : { ...emptyWallet }),
+      )
+      beforeCopy.current = null
+    }
+    secondaryDraft.current = null
     setSecondaryKey((key) => key + 1)
   }
 
@@ -122,6 +133,9 @@ function WalletSections({ wallets }: { wallets: Wallets }) {
           <div className="mt-5">
             <WalletForm
               key={secondaryKey}
+              onValuesChange={(values) => {
+                secondaryDraft.current = values
+              }}
               slot="secundaria"
               title="Carteira secundária"
               initial={secondaryValues}

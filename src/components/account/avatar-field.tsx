@@ -12,21 +12,33 @@ export function AvatarField({ value, onChange, error }: AvatarFieldProps) {
   const id = useId()
   const errorId = `${id}-error`
   const inputRef = useRef<HTMLInputElement>(null)
+  const operation = useRef(0)
   const [localError, setLocalError] = useState<string | null>(null)
   const message = localError ?? error
 
   const pick = async (file: File | undefined) => {
     if (!file) return
+    const current = ++operation.current
     if (!avatarTypes.includes(file.type) || file.size > maxAvatarBytes) {
       setLocalError('Envie uma imagem PNG, JPG ou WebP de até 2 MB.')
       return
     }
     try {
-      onChange(await resizeImage(file))
+      const resized = await resizeImage(file)
+      if (current !== operation.current) return
+      onChange(resized)
       setLocalError(null)
     } catch {
-      setLocalError('Não foi possível ler esta imagem. Tente outra.')
+      if (current === operation.current) {
+        setLocalError('Não foi possível ler esta imagem. Tente outra.')
+      }
     }
+  }
+
+  const remove = () => {
+    operation.current += 1
+    setLocalError(null)
+    onChange(null)
   }
 
   return (
@@ -54,10 +66,7 @@ export function AvatarField({ value, onChange, error }: AvatarFieldProps) {
           <button
             type="button"
             disabled={!value}
-            onClick={() => {
-              setLocalError(null)
-              onChange(null)
-            }}
+            onClick={remove}
             className="text-sm leading-4 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
           >
             Remover
@@ -69,6 +78,8 @@ export function AvatarField({ value, onChange, error }: AvatarFieldProps) {
           accept={avatarTypes.join(',')}
           tabIndex={-1}
           aria-label="Escolher imagem do avatar"
+          aria-invalid={message ? true : undefined}
+          aria-describedby={message ? errorId : undefined}
           className="sr-only"
           onChange={(event) => {
             void pick(event.target.files?.[0])

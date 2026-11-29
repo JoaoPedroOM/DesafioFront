@@ -63,9 +63,10 @@ type WalletFormProps = {
   slot: WalletSlot
   initial: WalletValues
   title: string
+  onValuesChange?: (values: WalletValues) => void
 }
 
-export function WalletForm({ slot, initial, title }: WalletFormProps) {
+export function WalletForm({ slot, initial, title, onValuesChange }: WalletFormProps) {
   const queryClient = useQueryClient()
   const [values, setValues] = useState(initial)
   const [errors, setErrors] = useState<Errors>({})
@@ -106,18 +107,23 @@ export function WalletForm({ slot, initial, title }: WalletFormProps) {
     })
   }
 
+  const update = <K extends keyof WalletValues>(name: K, value: WalletValues[K]) => {
+    setSaved(false)
+    setErrors((current) => ({ ...current, [name]: undefined }))
+    const next = { ...values, [name]: value }
+    setValues(next)
+    onValuesChange?.(next)
+  }
+
   const field = (name: Exclude<keyof WalletValues, 'network' | 'kind'>) => ({
     value: values[name],
     error: errors[name],
-    onChange: (event: { target: { value: string } }) => {
-      setSaved(false)
-      setValues((current) => ({ ...current, [name]: event.target.value }))
-    },
+    onChange: (event: { target: { value: string } }) => update(name, event.target.value),
   })
 
   return (
     <form noValidate onSubmit={submit} aria-label={title} className="flex flex-col gap-8">
-      <div className="flex flex-col gap-6">
+      <fieldset disabled={save.isPending} className="flex min-w-0 flex-col gap-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:justify-between">
           <TextField label="Nome de exibição" required {...field('displayName')} />
           <TextField label="Apelido da carteira" required {...field('alias')} />
@@ -129,7 +135,7 @@ export function WalletForm({ slot, initial, title }: WalletFormProps) {
             options={networks}
             labels={networkLabels}
             value={values.network}
-            onChange={(network) => setValues((current) => ({ ...current, network }))}
+            onChange={(network) => update('network', network)}
             required
             error={errors.network}
           />
@@ -159,7 +165,7 @@ export function WalletForm({ slot, initial, title }: WalletFormProps) {
             options={walletKinds}
             labels={walletKindLabels}
             value={values.kind}
-            onChange={(kind) => setValues((current) => ({ ...current, kind }))}
+            onChange={(kind) => update('kind', kind)}
             required
             error={errors.kind}
           />
@@ -169,7 +175,7 @@ export function WalletForm({ slot, initial, title }: WalletFormProps) {
           <TextField label="E-mail" type="email" required {...field('email')} />
           <EnsField required {...field('ensName')} />
         </div>
-      </div>
+      </fieldset>
       <div className="flex flex-col items-start gap-3">
         <button
           type="submit"

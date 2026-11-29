@@ -143,58 +143,72 @@ function ProfileForm({ profile }: { profile: Profile }) {
     if (Object.keys(next).length === 0) save.mutate()
   }
 
+  const edited = (name: keyof Errors) => {
+    setStatus(null)
+    setErrors((current) => ({ ...current, [name]: undefined }))
+  }
+
   const field = (name: keyof ProfileInput & keyof Errors) => ({
     value: values[name] ?? '',
     error: errors[name],
-    onChange: (event: { target: { value: string } }) =>
-      setValues((current) => ({ ...current, [name]: event.target.value })),
+    onChange: (event: { target: { value: string } }) => {
+      edited(name)
+      setValues((current) => ({ ...current, [name]: event.target.value }))
+    },
   })
 
   const passwordField = (name: keyof Passwords) => ({
     value: passwords[name],
     error: errors[name],
     autoComplete: name === 'currentPassword' ? 'current-password' : 'new-password',
-    onChange: (event: { target: { value: string } }) =>
-      setPasswords((current) => ({ ...current, [name]: event.target.value })),
+    onChange: (event: { target: { value: string } }) => {
+      edited(name)
+      setPasswords((current) => ({ ...current, [name]: event.target.value }))
+    },
   })
 
   return (
     <form noValidate onSubmit={submit} className="flex flex-col gap-8">
       <h1 className="text-base leading-4 font-bold">Perfil do colecionador</h1>
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-6 lg:flex-row lg:justify-between">
-          <TextField label="Nome de exibição" required autoComplete="name" {...field('name')} />
-          <TextField
-            label="Nome de usuário"
-            required
-            autoComplete="username"
-            {...field('username')}
-          />
+      <fieldset disabled={save.isPending} className="flex min-w-0 flex-col gap-8">
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 lg:flex-row lg:justify-between">
+            <TextField label="Nome de exibição" required autoComplete="name" {...field('name')} />
+            <TextField
+              label="Nome de usuário"
+              required
+              autoComplete="username"
+              {...field('username')}
+            />
+          </div>
+          <div className="flex flex-col gap-6 lg:flex-row lg:justify-between">
+            <TextField
+              label="E-mail"
+              type="email"
+              required
+              autoComplete="email"
+              {...field('email')}
+            />
+            <EnsField required {...field('ensName')} />
+          </div>
+          <div className="flex flex-col gap-6 lg:flex-row lg:justify-between">
+            <TextField label="Apelido da carteira" required {...field('walletAlias')} />
+            <AvatarField
+              value={values.avatarUrl}
+              error={errors.avatarUrl}
+              onChange={(avatarUrl) => {
+                edited('avatarUrl')
+                setValues((current) => ({ ...current, avatarUrl }))
+              }}
+            />
+          </div>
         </div>
-        <div className="flex flex-col gap-6 lg:flex-row lg:justify-between">
-          <TextField
-            label="E-mail"
-            type="email"
-            required
-            autoComplete="email"
-            {...field('email')}
-          />
-          <EnsField required {...field('ensName')} />
-        </div>
-        <div className="flex flex-col gap-6 lg:flex-row lg:justify-between">
-          <TextField label="Apelido da carteira" required {...field('walletAlias')} />
-          <AvatarField
-            value={values.avatarUrl}
-            error={errors.avatarUrl}
-            onChange={(avatarUrl) => setValues((current) => ({ ...current, avatarUrl }))}
-          />
-        </div>
-      </div>
-      <fieldset className="flex flex-col gap-6">
-        <legend className="mb-6 text-base leading-4 font-medium">Alterar senha</legend>
-        <PasswordField label="Senha atual" {...passwordField('currentPassword')} />
-        <PasswordField label="Nova senha" {...passwordField('newPassword')} />
-        <PasswordField label="Confirmar nova senha" {...passwordField('confirmPassword')} />
+        <fieldset className="flex flex-col gap-6">
+          <legend className="mb-6 text-base leading-4 font-medium">Alterar senha</legend>
+          <PasswordField label="Senha atual" {...passwordField('currentPassword')} />
+          <PasswordField label="Nova senha" {...passwordField('newPassword')} />
+          <PasswordField label="Confirmar nova senha" {...passwordField('confirmPassword')} />
+        </fieldset>
       </fieldset>
       <div className="flex flex-col items-start gap-3">
         <button

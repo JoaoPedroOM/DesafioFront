@@ -46,7 +46,11 @@ export const profileHandlers = [
     if (walletAlias.length < 2 || walletAlias.length > 30) {
       fields.walletAlias = 'Informe um apelido com 2 a 30 caracteres.'
     }
-    if (avatarUrl && (!avatarPattern.test(avatarUrl) || avatarUrl.length > maxAvatarLength)) {
+    if (
+      avatarUrl &&
+      avatarUrl !== auth.user.avatarUrl &&
+      (!avatarPattern.test(avatarUrl) || avatarUrl.length > maxAvatarLength)
+    ) {
       fields.avatarUrl = 'Envie uma imagem PNG, JPG ou WebP de até 2 MB.'
     }
     if (Object.keys(fields).length) return validationError(fields)
