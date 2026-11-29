@@ -192,3 +192,48 @@ export type CouponInput = {
 export type MergeCartInput = {
   cartId: string
 }
+
+export type Profile = {
+  id: string
+  name: string
+  username: string
+  email: string
+  ensName: string
+  walletAlias: string
+  avatarUrl: string | null
+}
+
+export type ProfileInput = Omit<Profile, 'id'>
+
+export type PasswordInput = {
+  currentPassword: string
+  newPassword: string
+}
+
+export const walletSlots = ['principal', 'secundaria'] as const
+
+export type WalletSlot = (typeof walletSlots)[number]
+
+export const walletKinds = ['walletconnect', 'metamask', 'coinbase', 'phantom'] as const
+
+export type WalletKind = (typeof walletKinds)[number]
+
+export type WalletInput = {
+  displayName: string
+  alias: string
+  network: Network
+  profileName: string
+  address: string
+  secondaryAddress: string
+  kind: WalletKind
+  referralCode: string
+  email: string
+  ensName: string
+}
+
+export type Wallet = WalletInput & {
+  slot: WalletSlot
+  updatedAt: string
+}
+
+export type Wallets = Record<WalletSlot, Wallet | null>

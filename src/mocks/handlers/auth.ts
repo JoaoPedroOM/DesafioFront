@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw'
-import type { ApiError, LoginInput, RegisterInput, Session, SocialLoginInput } from '@/types/api'
+import type { LoginInput, RegisterInput, Session, SocialLoginInput } from '@/types/api'
 import { db, persist } from '../db'
+import { uniqueUsername } from '../users'
 import {
   authenticate,
   createSession,
@@ -9,21 +10,7 @@ import {
   toUser,
   unauthorized,
 } from '../session'
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-function validationError(fields: Record<string, string>) {
-  const body: ApiError = {
-    code: 'VALIDATION_ERROR',
-    message: 'Revise os campos destacados.',
-    fields,
-  }
-  return HttpResponse.json(body, { status: 400 })
-}
-
-function text(value: unknown) {
-  return typeof value === 'string' ? value.trim() : ''
-}
+import { conflict, emailPattern, text, validationError } from '../validation'
 
 export const authHandlers = [
   http.post('/api/auth/register', async ({ request }) => {
@@ -38,21 +25,22 @@ export const authHandlers = [
     if (password.length < 8) fields.password = 'A senha precisa ter pelo menos 8 caracteres.'
     if (Object.keys(fields).length) return validationError(fields)
 
+    const passwordHash = await hashPassword(password)
     if (db.users.some((user) => user.email === email)) {
-      const body: ApiError = {
-        code: 'CONFLICT',
-        message: 'Este e-mail já está cadastrado.',
-        fields: { email: 'Este e-mail já está cadastrado. Entre com sua conta.' },
-      }
-      return HttpResponse.json(body, { status: 409 })
+      return conflict('Este e-mail já está cadastrado.', {
+        email: 'Este e-mail já está cadastrado. Entre com sua conta.',
+      })
     }
 
     const user = {
       id: `user-${crypto.randomUUID().slice(0, 8)}`,
       name,
+      username: uniqueUsername(email),
       email,
+      ensName: '',
+      walletAlias: '',
       avatarUrl: null,
-      passwordHash: await hashPassword(password),
+      passwordHash,
     }
     db.users.push(user)
     persist()
@@ -88,7 +76,10 @@ export const authHandlers = [
       user = {
         id: `user-${crypto.randomUUID().slice(0, 8)}`,
         name: text(input.name) || email.split('@')[0],
+        username: uniqueUsername(email),
         email,
+        ensName: '',
+        walletAlias: '',
         avatarUrl: typeof input.avatarUrl === 'string' ? input.avatarUrl : null,
         passwordHash: '',
       }

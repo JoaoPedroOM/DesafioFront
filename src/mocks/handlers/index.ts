@@ -4,6 +4,8 @@ import { authHandlers } from './auth'
 import { cartHandlers } from './cart'
 import { favoriteHandlers } from './favorites'
 import { nftHandlers } from './nfts'
+import { profileHandlers } from './profile'
+import { walletHandlers } from './wallets'
 
 export const handlers = [
   http.all('/api/*', simulateNetwork),
@@ -11,4 +13,6 @@ export const handlers = [
   ...nftHandlers,
   ...favoriteHandlers,
   ...cartHandlers,
+  ...profileHandlers,
+  ...walletHandlers,
 ]
