@@ -8,7 +8,7 @@ import type { Nft } from '@/types/api'
 const imageBox =
   'relative flex h-50 justify-center rounded-[20px] bg-linear-to-b from-surface-card to-surface-raised px-1 pt-3 lg:h-75 lg:items-center lg:rounded-none lg:bg-none lg:bg-surface-card lg:p-0'
 
-export function NftCard({ nft }: { nft: Nft }) {
+export function NftCard({ nft, priority = false }: { nft: Nft; priority?: boolean }) {
   return (
     <div className="relative">
       <Link
@@ -20,7 +20,7 @@ export function NftCard({ nft }: { nft: Nft }) {
           <img
             src={nft.image}
             alt={nft.name}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
             className="aspect-square h-42 rounded-2xl object-cover lg:h-62.5 lg:rounded-[15px]"
           />
           {nft.attributes.includes('Raro') && (

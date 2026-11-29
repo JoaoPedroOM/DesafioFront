@@ -56,22 +56,42 @@ function Message({ title, children }: { title: string; children: ReactNode }) {
 function DetailSkeleton() {
   return (
     <div aria-busy="true" aria-label="Carregando NFT">
-      <div className="hidden gap-8 pt-7 lg:flex">
-        <div className="flex gap-7">
-          <div className="flex flex-col gap-4">
-            {Array.from({ length: 4 }, (_, index) => (
-              <Skeleton key={index} className="size-25" />
+      <div className="hidden flex-col gap-24 lg:flex">
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-4 w-40" />
+          <div className="flex gap-8">
+            <div className="flex gap-7">
+              <div className="flex flex-col gap-4">
+                {Array.from({ length: 4 }, (_, index) => (
+                  <Skeleton key={index} className="size-25" />
+                ))}
+              </div>
+              <Skeleton className="size-111" />
+            </div>
+            <div className="flex flex-1 flex-col gap-6">
+              <Skeleton className="h-7 w-2/3" />
+              <Skeleton className="h-5 w-1/4" />
+              <Skeleton className="h-20 w-full" />
+              <Skeleton className="h-14 w-52" />
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-20 w-77" />
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-7 w-120" />
+          <Skeleton className="h-60 w-full" />
+        </div>
+        <div className="flex flex-col gap-8">
+          <Skeleton className="h-7 w-60" />
+          <div className="flex justify-between">
+            {Array.from({ length: 5 }, (_, index) => (
+              <div key={index} className="flex w-54.75 flex-col gap-3">
+                <Skeleton className="h-63.75 rounded-none" />
+                <Skeleton className="h-4 w-3/4" />
+              </div>
             ))}
           </div>
-          <Skeleton className="size-111" />
-        </div>
-        <div className="flex flex-1 flex-col gap-6">
-          <Skeleton className="h-7 w-2/3" />
-          <Skeleton className="h-5 w-1/4" />
-          <Skeleton className="h-20 w-full" />
-          <Skeleton className="h-14 w-52" />
-          <Skeleton className="h-12 w-full" />
-          <Skeleton className="h-20 w-77" />
         </div>
       </div>
       <div className="flex flex-col gap-4 lg:hidden">

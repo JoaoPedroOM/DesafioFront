@@ -4,3 +4,8 @@ src/routeTree.gen.ts
 CLAUDE.md
 public/mockServiceWorker.js
 CONTEXTO.md
+test-results
+playwright-report
+lighthouse/reports
+lighthouse/results.md
+lighthouse/results.json

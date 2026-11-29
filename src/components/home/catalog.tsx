@@ -23,7 +23,14 @@ export function Catalog({ search }: { search: CatalogSearch }) {
   }
 
   return (
-    <section id="catalogo" aria-label="Catálogo" className="scroll-mt-6 lg:flex lg:gap-12">
+    <section
+      id="catalogo"
+      aria-labelledby="catalogo-titulo"
+      className="scroll-mt-6 lg:flex lg:gap-12"
+    >
+      <h2 id="catalogo-titulo" className="sr-only">
+        Catálogo
+      </h2>
       <aside aria-label="Filtros" className="hidden w-77.5 shrink-0 flex-col gap-6 lg:flex">
         <div className="bg-surface-card p-5">
           <FiltersPanel search={search} facets={data?.facets} onChange={update} />
@@ -88,9 +95,9 @@ export function Catalog({ search }: { search: CatalogSearch }) {
                       <NftCardSkeleton />
                     </li>
                   ))
-                : data?.items.map((nft) => (
+                : data?.items.map((nft, index) => (
                     <li key={nft.id}>
-                      <NftCard nft={nft} />
+                      <NftCard nft={nft} priority={index < 3} />
                     </li>
                   ))}
             </ul>

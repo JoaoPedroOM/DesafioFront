@@ -1,0 +1,265 @@
+{
+  "execution": {
+    "date": "2026-11-29T16:57:02.620Z",
+    "node": "v24.18.0",
+    "os": "Windows_NT 10.0.26200 x64",
+    "cpu": "AMD Ryzen 5 5600G with Radeon Graphics         ",
+    "memoryGb": 15,
+    "runs": 3,
+    "server": "vite preview (build de produção) em http://localhost:4280",
+    "mocks": "MSW ativo (VITE_API_MOCKING=enabled), cenário padrao, banco inicial",
+    "lighthouse": "13.6.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "benchmarkIndex": 2779
+  },
+  "summary": [
+    {
+      "page": "inicio",
+      "path": "/",
+      "profile": "mobile",
+      "median": {
+        "scores": {
+          "performance": 80,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "largest-contentful-paint": 3752.435525,
+          "cumulative-layout-shift": 0.0005307988400203386,
+          "total-blocking-time": 263
+        }
+      },
+      "samples": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 80,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 3752.435525,
+            "cumulative-layout-shift": 0.0005307988400203386,
+            "total-blocking-time": 263
+          }
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 83,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 3713.083425,
+            "cumulative-layout-shift": 0.0005307988400203386,
+            "total-blocking-time": 188.5
+          }
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 79,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 3758.72465,
+            "cumulative-layout-shift": 0.0005307988400203386,
+            "total-blocking-time": 303.5
+          }
+        }
+      ]
+    },
+    {
+      "page": "inicio",
+      "path": "/",
+      "profile": "desktop",
+      "median": {
+        "scores": {
+          "performance": 99,
+          "accessibility": 97,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "largest-contentful-paint": 913.8161249999999,
+          "cumulative-layout-shift": 0.002528015133858794,
+          "total-blocking-time": 0
+        }
+      },
+      "samples": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 99,
+            "accessibility": 97,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 913.8161249999999,
+            "cumulative-layout-shift": 0.002528015133858794,
+            "total-blocking-time": 0
+          }
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 99,
+            "accessibility": 97,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 897.374575,
+            "cumulative-layout-shift": 0.002528015133858794,
+            "total-blocking-time": 0
+          }
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 97,
+            "accessibility": 97,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 919.165625,
+            "cumulative-layout-shift": 0.002528015133858794,
+            "total-blocking-time": 0
+          }
+        }
+      ]
+    },
+    {
+      "page": "detalhe",
+      "path": "/mercado/nft-001",
+      "profile": "mobile",
+      "median": {
+        "scores": {
+          "performance": 88,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "largest-contentful-paint": 3638.4366,
+          "cumulative-layout-shift": 0,
+          "total-blocking-time": 179
+        }
+      },
+      "samples": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 88,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 3638.4366,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 179
+          }
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 88,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 3630.6346,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 164
+          }
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 86,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 3648.8959999999993,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 217
+          }
+        }
+      ]
+    },
+    {
+      "page": "detalhe",
+      "path": "/mercado/nft-001",
+      "profile": "desktop",
+      "median": {
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "largest-contentful-paint": 861.0033,
+          "cumulative-layout-shift": 0.0011567880500199517,
+          "total-blocking-time": 0
+        }
+      },
+      "samples": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 859.9921000000002,
+            "cumulative-layout-shift": 0.0011567880500199517,
+            "total-blocking-time": 0
+          }
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 861.0033,
+            "cumulative-layout-shift": 0.0011567880500199517,
+            "total-blocking-time": 0
+          }
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "largest-contentful-paint": 862.5985999999999,
+            "cumulative-layout-shift": 0.0011567880500199517,
+            "total-blocking-time": 0
+          }
+        }
+      ]
+    }
+  ]
+}
