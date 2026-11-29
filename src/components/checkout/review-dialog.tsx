@@ -29,7 +29,7 @@ export function ReviewDialog({ userId, cart, buyer, provider, onClose }: ReviewD
   const status = order.data?.status
   const busy = place.isPending || status === 'pendente'
   const [reviewedTotal, setReviewedTotal] = useState(cart.quote.total)
-  const outdated = !orderId && cart.quote.total !== reviewedTotal
+  const outdated = !orderId && !place.isPending && cart.quote.total !== reviewedTotal
   const unavailable = cart.items.some((item) => item.quantity > item.available)
   const blocked = outdated || unavailable
 
@@ -180,8 +180,9 @@ export function ReviewDialog({ userId, cart, buyer, provider, onClose }: ReviewD
             ) : outdated && !unavailable ? (
               <button
                 type="button"
+                disabled={busy}
                 onClick={acceptTotal}
-                className="h-11.25 rounded-lg bg-primary text-base font-bold text-ink hover:bg-primary-dark"
+                className="h-11.25 rounded-lg bg-primary text-base font-bold text-ink hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-70"
               >
                 Confirmar novo total
               </button>

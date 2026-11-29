@@ -16,6 +16,10 @@ import { formatEth } from './format'
 
 const maxSeen = 500
 
+const fetching = {
+  predicate: (query: { state: { fetchStatus: string } }) => query.state.fetchStatus === 'fetching',
+}
+
 function patch(nft: Nft, update: NftUpdate): Nft {
   if (nft.id !== update.id || nft.version >= update.version) return nft
   return { ...nft, price: update.price, editions: update.editions, version: update.version }
@@ -69,6 +73,7 @@ export function createRealtimeSync(queryClient: QueryClient) {
           }
         : data,
     )
+    void queryClient.invalidateQueries({ queryKey: nftKeys.all, ...fetching })
     const cart = queryClient.getQueryData<Cart>(cartKey)
     if (cart?.items.some((item) => item.nftId === update.id)) {
       const message = cartMessage(cart, update)
@@ -83,6 +88,7 @@ export function createRealtimeSync(queryClient: QueryClient) {
     const current = queryClient.getQueryData<Order>(key)
     if (!current || current.version >= event.data.version) return
     queryClient.setQueryData(key, event.data)
+    void queryClient.invalidateQueries({ queryKey: key, ...fetching })
   }
 
   const reconcile = () => {
