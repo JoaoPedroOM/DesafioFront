@@ -138,6 +138,7 @@ type SelectFieldProps<T extends string> = {
   onChange: (value: T) => void
   required?: boolean
   error?: string
+  className?: string
 }
 
 export function SelectField<T extends string>({
@@ -149,9 +150,10 @@ export function SelectField<T extends string>({
   onChange,
   required,
   error,
+  className,
 }: SelectFieldProps<T>) {
   return (
-    <Field label={label} required={required} error={error}>
+    <Field label={label} required={required} error={error} className={className}>
       {(control) => (
         <Select.Root
           value={value}
@@ -199,9 +201,9 @@ export function SelectField<T extends string>({
 
 type EnsFieldProps = Omit<TextFieldProps, 'label' | 'hideLabel'>
 
-export function EnsField({ required, error, ...props }: EnsFieldProps) {
+export function EnsField({ required, error, className, ...props }: EnsFieldProps) {
   return (
-    <Field label="Nome ENS" required={required} error={error}>
+    <Field label="Nome ENS" required={required} error={error} className={className}>
       {(control) => (
         <div className="flex gap-2">
           <span

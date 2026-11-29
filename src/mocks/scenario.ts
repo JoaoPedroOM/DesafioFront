@@ -11,6 +11,9 @@ export const scenarios = [
   'timeout',
   'sessao-expirada',
   'falha-favoritos',
+  'carteira-recusada',
+  'pagamento-recusado',
+  'timeout-pedido',
 ] as const
 
 export type Scenario = (typeof scenarios)[number]

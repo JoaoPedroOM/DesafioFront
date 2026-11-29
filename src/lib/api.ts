@@ -48,6 +48,10 @@ api.interceptors.response.use(
   },
 )
 
+export function isTimeout(error: unknown) {
+  return axios.isAxiosError(error) && (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT')
+}
+
 export function isNotFound(error: unknown) {
   return axios.isAxiosError(error) && error.response?.status === 404
 }

@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { Link, useRouter } from '@tanstack/react-router'
-import ChevronLeftIcon from '@/assets/icons/chevron-left.svg?react'
+import { Link } from '@tanstack/react-router'
 import { cartQuery } from '@/api/cart'
+import { BackButton } from '@/components/layout/back-button'
 import { Container } from '@/components/layout/container'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -95,7 +95,7 @@ export function CartPage() {
 
       <div className="flex min-h-dvh flex-col lg:hidden">
         <header className="relative mx-7 mt-8 flex h-8.75 items-center justify-center">
-          <BackButton />
+          <BackButton fallback="/" />
           <h1 className="text-xl leading-4 font-bold">Carrinho de NFTs</h1>
         </header>
         <div className="flex flex-col gap-5.5 px-7 pt-5 pb-8">
@@ -189,29 +189,5 @@ function DesktopSkeleton() {
         <Skeleton className="h-10" />
       </div>
     </div>
-  )
-}
-
-function BackButton() {
-  const router = useRouter()
-  const className =
-    'absolute left-0 flex size-8.75 items-center justify-center rounded-full border border-border bg-surface-raised text-secondary'
-
-  if (router.history.canGoBack()) {
-    return (
-      <button
-        type="button"
-        aria-label="Voltar"
-        onClick={() => router.history.back()}
-        className={className}
-      >
-        <ChevronLeftIcon aria-hidden />
-      </button>
-    )
-  }
-  return (
-    <Link to="/" aria-label="Voltar" className={className}>
-      <ChevronLeftIcon aria-hidden />
-    </Link>
   )
 }

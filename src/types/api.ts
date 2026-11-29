@@ -5,6 +5,7 @@ export type ApiErrorCode =
   | 'NOT_FOUND'
   | 'CONFLICT'
   | 'SERVICE_UNAVAILABLE'
+  | 'QUOTE_CHANGED'
 
 export type ApiError = {
   code: ApiErrorCode
@@ -237,3 +238,47 @@ export type Wallet = WalletInput & {
 }
 
 export type Wallets = Record<WalletSlot, Wallet | null>
+
+export const walletProviders = ['walletconnect', 'metamask', 'coinbase'] as const
+
+export type WalletProvider = (typeof walletProviders)[number]
+
+export type WalletConnection = {
+  provider: WalletProvider
+  connectedAt: string
+}
+
+export type ConnectWalletInput = {
+  provider: WalletProvider
+}
+
+export type CheckoutBuyer = Omit<WalletInput, 'alias'> & {
+  username: string
+  note: string
+}
+
+export const orderStatuses = ['pendente', 'confirmado', 'recusado'] as const
+
+export type OrderStatus = (typeof orderStatuses)[number]
+
+export type OrderItem = Omit<CartItem, 'id' | 'available'>
+
+export type Order = {
+  id: string
+  status: OrderStatus
+  items: OrderItem[]
+  coupon: AppliedCoupon | null
+  quote: CartQuote
+  buyer: CheckoutBuyer
+  provider: WalletProvider
+  failureReason: string | null
+  createdAt: string
+  updatedAt: string
+  version: number
+}
+
+export type CreateOrderInput = {
+  buyer: CheckoutBuyer
+  provider: WalletProvider
+  quoteTotal: string
+}
